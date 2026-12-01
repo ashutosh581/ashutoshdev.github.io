@@ -362,7 +362,7 @@ def main():
 
     works = apply_manual(merged, manual)
     works.sort(key=lambda w: w.get("date") or str(w.get("year") or ""), reverse=True)
-    works.sort(key=lambda w: 0 if w["status"] == "Under review" else 1)
+    works.sort(key=lambda w: 0 if w["status"] != "Published" else 1)  # forthcoming first
 
     used = set()
     for w in works:

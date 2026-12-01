@@ -261,6 +261,7 @@ html.js .hero .contours { animation: drift 40s ease-in-out infinite alternate; }
 .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .badge-published { background: var(--teal-wash); color: var(--teal); }
 .badge-review { background: var(--sky); color: var(--brand); }
+.badge-accepted { background: var(--teal-wash); color: var(--teal); }
 .badge-venue { background: #fff; color: var(--muted); border: 1px solid var(--line); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: .82rem; }
 .badge-venue::before { display: none; }
 .badge-live { background: var(--teal-wash); color: var(--teal); }

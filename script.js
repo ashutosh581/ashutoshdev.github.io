@@ -283,8 +283,9 @@
 
   function renderPubList(panel, works) {
     const byYear = {};
-    works.forEach((w) => { const k = w.status === "Under review" ? "Under review" : String(w.year || "—"); (byYear[k] ||= []).push(w); });
-    const order = Object.keys(byYear).sort((a, b) => (a === "Under review" ? -1 : b === "Under review" ? 1 : b.localeCompare(a)));
+    const pending = (w) => w.status && w.status !== "Published"; // accepted / under review
+    works.forEach((w) => { const k = pending(w) ? "Forthcoming" : String(w.year || "—"); (byYear[k] ||= []).push(w); });
+    const order = Object.keys(byYear).sort((a, b) => (a === "Forthcoming" ? -1 : b === "Forthcoming" ? 1 : b.localeCompare(a)));
     panel.innerHTML = `<ul class="pub-list">` + order.map((yr) => `<li class="yr">${esc(yr)}</li>` + byYear[yr].map((w) => {
       const au = (w.authors || []).map((a) => (a === "Ashutosh Dev" ? `<b>${esc(a)}</b>` : esc(a))).join(", ");
       const links = [
@@ -293,7 +294,7 @@
         ...Object.entries(w.links || {}).map(([k, v]) => `<a href="${esc(safeUrl(v))}" target="_blank" rel="noopener">${esc(k)}</a>`),
       ].filter(Boolean).join("");
       const meta = [w.venue, w.volume && `vol. ${w.volume}`, w.pages && w.pages.replace("--", "–")].filter(Boolean).join(", ");
-      return `<li class="pub-item"><div class="t">${esc(w.title)}${w.status === "Under review" ? '<span class="badge badge-review">Under review</span>' : ""}</div>
+      return `<li class="pub-item"><div class="t">${esc(w.title)}${pending(w) ? `<span class="badge ${w.status === "Accepted" ? "badge-accepted" : "badge-review"}">${esc(w.status)}</span>` : ""}</div>
         <div class="a">${au}</div>${meta ? `<div class="v">${esc(meta)}</div>` : ""}${links ? `<div class="pub-links">${links}</div>` : ""}</li>`;
     }).join("")).join("") + `</ul>`;
   }
