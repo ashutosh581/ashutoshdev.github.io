@@ -1,102 +1,122 @@
 # How to update this website
 
-Everything on the site is driven by simple data files — you never need to
-touch HTML to add content. Edit the files below directly on GitHub
-(open the file → pencil icon → commit), and the site updates automatically
-within a minute or two of the commit.
+Content lives in small data files — you never touch HTML to add work.
+Edit a file on GitHub (open it → pencil icon → **Commit changes**) and the
+live site updates within a couple of minutes.
 
-**Automatic (nothing to do):** the publication list (BibBase renders your
-Zotero collection live), the publication/citation stats (weekly GitHub
-Action from Google Scholar), and Substack posts (daily GitHub Action).
-**Manual (edit a JSON file / upload a file):** consulting reports, op-eds
-and articles, photos, CV.
+| What | Updates | Where |
+|---|---|---|
+| Publication list (BibBase) | **Automatic**, weekly | from your ORCID via OpenAlex + Crossref |
+| Case-study "Under review" → "Published" badges | **Automatic** | matched by title against the list above |
+| Substack / creative writing band | **Automatic**, daily | `ashutoshdev.substack.com` RSS |
+| Op-eds & articles | Manual | `data/articles.json` |
+| Consulting gallery | Manual | `data/consulting.json` |
+| Live projects | Manual | `data/projects.json` |
+| Photo, CV | Manual | `assets/` |
 
 ---
 
-## 1. Add a consulting report / project
+## 1. Publications — nothing to do
 
-Edit **`data/consulting.json`** and add a new object to the array:
+`.github/workflows/publications-sync.yml` runs every Monday. It collects every
+work linked to ORCID **0009-0002-7684-128X** from OpenAlex and Crossref,
+writes `publications.bib` (which BibBase renders on the site) and
+`data/publications.json`. Real author lists and journal names come from the
+publishers, so nothing is typed by hand.
 
-```json
-{
-  "title": "Report title",
-  "client": "Client or programme name",
-  "date": "2025-06-01",
-  "description": "One or two sentences about the work.",
-  "image": "assets/consulting/my-report-cover.png",
-  "link": "assets/consulting/my-report.pdf",
-  "tags": ["Carbon Finance", "Nepal"]
-}
-```
+To refresh immediately: GitHub → **Actions** → *Sync Publications* →
+**Run workflow**.
 
-- Upload the PDF and a cover image to **`assets/consulting/`**
-  (GitHub → `assets/consulting` folder → *Add file → Upload files*).
-- `link` can also be an external `https://…` URL instead of a PDF.
-- Leave `link` as `""` to show "Material coming soon".
+**Keep your ORCID record complete** — that is the single source. In ORCID,
+connect Crossref ("Search & link") so new DOIs attach themselves.
 
-## 2. Add an op-ed / article
+**A paper that isn't linked to your ORCID?** Add its DOI to
+`extra_dois` in `data/publications-config.json`.
 
-Edit **`data/articles.json`**:
+**Under-review manuscripts** go in `data/publications-manual.json`
+(title, authors, year, status, optional venue and links). When the paper is
+published and appears under your ORCID, the script drops the manual entry by
+itself, and the matching case study on the homepage switches its badge to
+"Published", adds the DOI link and rewrites its citation.
+
+**Hide something** (e.g. a pre-registration): add its DOI to `exclude_dois`,
+or its type to `exclude_types`, in `data/publications-config.json`.
+
+## 2. Add an op-ed or article
+
+Edit **`data/articles.json`** and add an entry:
 
 ```json
 {
   "title": "Article headline",
-  "category": "climate",
-  "outlet": "Nagarik Daily",
-  "date": "2025-03-12",
-  "language": "Nepali",
+  "category": "energy",
+  "outlet": "Nepali Times",
+  "date": "2025-04-24",
+  "language": "English",
   "url": "https://link-to-the-article",
-  "image": "assets/articles/clipping.jpg"
+  "image": "my-clipping.jpg",
+  "excerpt": "Optional one-line summary shown on the card."
 }
 ```
 
-- `category` must be one of: **`climate`**, **`energy`**, **`politics`**, **`creative`**.
-  The article automatically appears on the homepage filter AND on its
-  topic archive page (`writing/climate/`, `writing/energy/`, etc.).
-- Upload clippings/photos to **`assets/articles/`**.
-- Add `"featured": true` and a `"quote": "…"` to one article to make it the
-  highlighted feature at the top of the writing section.
-- Delete the entries marked `"_sample": true` once you add real ones —
-  sample entries are excluded from the stats counters.
+- `category` is one of **`climate`**, **`energy`**, **`politics`**, **`creative`**.
+  Climate/energy/politics appear under *Op-eds & commentary* with topic
+  filters; `creative` appears in the dark *Creative writing* band alongside
+  your Substack posts. Every piece also appears on its archive page
+  (`writing/climate/`, `writing/energy/`, …).
+- Upload the image to **`assets/`** (GitHub → `assets` → *Add file → Upload
+  files*) and give just the file name, e.g. `"image": "nt1.jpg"`.
+- Give one op-ed `"featured": true` and a `"quote": "…"` to show it as the
+  large feature card. Use a sentence that actually appears in that piece.
 
-## 3. Update publications
+## 3. Add a consulting report
 
-The visible publication list is rendered by **BibBase** directly from your
-**Zotero** collection (user `18423835`, collection `NDPBJ35N`):
+Edit **`data/consulting.json`**:
 
-- **To add a paper:** add it to that Zotero collection — the site updates
-  itself, no commit needed.
+```json
+{
+  "title": "Report title",
+  "client": "Client or programme",
+  "date": "2025-06-01",
+  "description": "One or two sentences.",
+  "image": "assets/consulting/cover.png",
+  "link": "assets/consulting/report.pdf",
+  "tags": ["Carbon Finance", "Nepal"]
+}
+```
 
-## 3b. Add / update a live project
+`link` can be a PDF in `assets/consulting/` (visitors download it), an
+external `https://…` URL, or `""` to show "Report available on request".
 
-Edit **`data/projects.json`** (the "Live Projects" section):
+## 4. Add or update a live project
+
+Edit **`data/projects.json`**:
 
 ```json
 {
   "title": "Project name",
   "status": "live",
   "updated": "2025-06-01",
-  "description": "One or two sentences about the project.",
-  "link": "https://… or a file in this repo",
-  "linkLabel": "Open the live map →",
-  "tags": ["Geospatial", "Energy Access"]
+  "description": "What it is and what visitors can do with it.",
+  "link": "my-tool.html",
+  "linkLabel": "Open the tool →",
+  "tags": ["Geospatial"]
 }
 ```
 
-- `status` is one of **`live`** (green pulsing badge), **`ongoing`**
-  (amber "In progress"), or **`completed`**.
-- Change `updated` whenever you touch the project — it shows on the card.
+`status` is `live` (pulsing green), `ongoing` (amber "In progress") or
+`completed`.
 
-## 4. Substack
+## 5. Photo and CV
 
-Nothing to do — `.github/workflows/substack-fetch.yml` pulls your latest
-posts from `ashutoshdev.substack.com` every day at 03:00 UTC and commits
-them to `data/substack.json`. To refresh immediately: GitHub → **Actions**
-→ *Fetch Substack Posts* → **Run workflow**.
+- Portrait: replace `assets/headshot.jpg` (same file name; a portrait-shaped
+  photo works best in the arched frame).
+- CV: replace `assets/resume.pdf` (same file name).
 
-## 5. Photos & CV
+## 6. The interactive case studies
 
-- Hero portrait: replace `assets/headshot.jpg` (keep the same filename).
-- About-section photo: upload **`assets/about.jpg`** (until it exists, the
-  site shows a field photo as fallback).
-- CV: replace `assets/resume.pdf` (keep the same filename).
+The three explorable studies (Himalaya energy access, geothermal ORC,
+electrolyser fleets) are hand-built in `index.html` and `research.js` from
+the papers' own tables. Their status badges, DOI buttons and citations update
+automatically on publication (section 1). To feature a new paper the same
+way, ask for a new panel to be built from the manuscript.

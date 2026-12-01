@@ -3,142 +3,813 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ashutosh Dev — Researcher · Writer · Development Practitioner</title>
-  <meta name="description" content="Ashutosh Dev — researcher, writer, and development practitioner working on energy, climate, and development. Publications, consulting work, live projects, op-eds, and essays." />
+  <title>Ashutosh Dev — Energy Systems, Climate Policy &amp; Development</title>
+  <meta name="description" content="Ashutosh Dev — researcher and development practitioner. Interactive research on energy access and climate shocks in the Himalaya, green-hydrogen electricity markets, geothermal optimisation and Nepal's energy transitions; publications, consulting, op-eds and essays." />
+  <meta property="og:title" content="Ashutosh Dev — Energy Systems, Climate Policy & Development" />
+  <meta property="og:description" content="Interactive research portfolio, publications, consulting work and writing." />
+  <meta property="og:image" content="https://ashutoshdev.com.np/assets/headshot.jpg" />
+  <meta name="theme-color" content="#0E2533" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css?v=4">
-  <!-- Enables the scroll-reveal animation only when JS runs; without it,
-       all content stays visible. -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,400..500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<!-- ═══════════ ICONS (line set, 24px grid) ═══════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path d="m2 20 7-12 4 6 3-4 6 10z"/><path d="m14 4-2 3h3l-2 3"/></symbol>
+    <symbol id="i-h2" viewBox="0 0 24 24"><circle cx="6.5" cy="12" r="3.5"/><circle cx="17.5" cy="12" r="3.5"/><path d="M10 12h4"/></symbol>
+    <symbol id="i-geo" viewBox="0 0 24 24"><path d="M2 16h20M7 16v6M17 16v6M5 11c0-2 2-2 2-4s-2-2-2-4M10 11c0-2 2-2 2-4s-2-2-2-4"/><rect x="14" y="9" width="6" height="7" rx="1"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><path d="m5.5 16.5 4-7h5l4 7M9.5 9.5H7M14.5 9.5 13.5 6h-2"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M11 9l-2 3h3l-2 3"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 24 24"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h2M20 11h2M9 7c0-1.5 1.5-1.5 1.5-3M13.5 7c0-1.5 1.5-1.5 1.5-3"/></symbol>
+    <symbol id="i-solar" viewBox="0 0 24 24"><path d="M3 20 6 11h12l3 9z"/><path d="M10 11l-1 9M15 11l1 9M4.5 15.5h15"/><circle cx="18" cy="5" r="2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c3 4 5.5 6 5.5 10a5.5 5.5 0 0 1-11 0c0-2 1-3.5 2.2-4.6 0 2 1 3.2 2.3 3.2 0-3.4-1.2-5.4 1-8.6z"/></symbol>
+    <symbol id="i-survey" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 1 1 17 0"/><path d="m12 17 4.5-5.5M3.5 17h17"/></symbol>
+    <symbol id="i-ml" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="m6.7 7 3.6 3.9M6.7 17l3.6-3.9M13.7 10.9 17.3 7M13.7 13.1l3.6 3.9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-process" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/><path d="m15 11.5 2 2.5 2-2.5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1"/><circle cx="15" cy="7" r="1"/><circle cx="11" cy="12" r="1"/><circle cx="17" cy="14" r="1"/><circle cx="7" cy="16" r="1"/><circle cx="13" cy="18" r="1"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 17 10h-3l4 6H6l4-6H7z"/><path d="M12 16v5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-6"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V11l5 3v-3l5 3V7l8-3v17z"/><path d="M7 17h2M12 17h2M17 17h2"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4.5 4.5 0 1 0 0 7M7 11h6.5M7 13.5h6.5"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.7 5 5.8"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></symbol>
+    <symbol id="i-orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 10.5V17M8.5 7.5v.01M12 7.5h1.5a4.75 4.75 0 0 1 0 9.5H12z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10.5V17"/></symbol>
+    <symbol id="i-substack" viewBox="0 0 24 24"><path d="M5 4h14M5 8h14M5 12h14v9l-7-4-7 4z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="m14 6 3 3"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="5" width="15" height="14" rx="1.5"/><path d="M18 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.5h7M7 16h4"/></symbol>
+    <symbol id="i-river" viewBox="0 0 24 24"><path d="M2 8c3-3 6 3 10 0s7 3 10 0M2 14c3-3 6 3 10 0s7 3 10 0M2 20c3-3 6 3 10 0s7 3 10 0"/></symbol>
+    <symbol id="i-cycle" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14.5-4.7M20 12a8 8 0 0 1-14.5 4.7"/><path d="M19 3v4.5h-4.5M5 21v-4.5h4.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  </defs>
+</svg>
 
 <!-- ═══════════ NAV ═══════════ -->
 <header class="site-nav" id="siteNav">
-  <div class="nav-inner">
-    <a href="#top" class="brand">Ashutosh&nbsp;Dev</a>
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="Ashutosh Dev — home">
+      <span class="monogram">AD</span><span class="brand-name">Ashutosh Dev</span>
+    </a>
     <nav class="nav-menu" aria-label="Primary">
+      <a href="#research" data-nav>Research</a>
       <a href="#publications" data-nav>Publications</a>
-      <a href="#consulting" data-nav>Consulting</a>
-      <a href="#projects" data-nav>Live Projects</a>
+      <a href="#practice" data-nav>Practice</a>
       <a href="#writing" data-nav>Writing</a>
-      <a href="#substack" data-nav>Substack</a>
-      <a href="#contact" class="nav-contact">Contact</a>
+      <a href="#contact" class="nav-cta">Get in touch</a>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span>
-    </button>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navDrawer"><span></span><span></span></button>
   </div>
-  <div class="nav-drawer" id="navDrawer">
+  <nav class="nav-drawer" id="navDrawer" aria-label="Mobile">
+    <a href="#research">Research</a>
     <a href="#publications">Publications</a>
-    <a href="#consulting">Consulting</a>
-    <a href="#projects">Live Projects</a>
+    <a href="#practice">Practice</a>
     <a href="#writing">Writing</a>
-    <a href="#substack">Substack</a>
-    <a href="#contact">Contact</a>
-  </div>
+    <a href="#contact">Get in touch</a>
+  </nav>
 </header>
 
-<main id="top">
+<main id="main">
+<span id="top"></span>
 
-<!-- ═══════════ HERO / ABOUT (single combined section) ═══════════ -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text reveal">
-      <p class="kicker">Researcher · Writer · Development Practitioner</p>
-      <h1>Working where energy systems meet climate policy and development practice.</h1>
-      <p class="hero-lede">
-        I'm <strong>Ashutosh Dev</strong> — a researcher and development practitioner
-        producing the evidence that energy-transition finance and policy depend on:
-        peer-reviewed research, carbon-market MRV analysis, and field-verified
-        impact assessment across South Asia and the Pacific.
-      </p>
-      <p class="hero-lede">
-        Recent work includes a national-scope <strong>MRV gap analysis for Nepal's
-        carbon pricing framework</strong>, a field impact assessment of electric
-        cooking across 1,000+ rural households, and district-level
-        energy-vulnerability mapping of the Hindu Kush Himalaya from ICIMOD survey
-        data. I'm currently an MSc Renewable Energy Systems candidate at Victoria
-        University of Wellington on a New Zealand Government scholarship.
-      </p>
-      <div class="hero-actions">
-        <a href="#publications" class="btn btn-solid">Publications</a>
-        <a href="#consulting" class="btn btn-ghost">Consulting work</a>
-        <a href="assets/resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">CV&nbsp;↧</a>
+<!-- ═══════════ HERO / ABOUT ═══════════ -->
+<section class="hero" aria-labelledby="heroName">
+  <div class="contours" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <p class="kicker">Energy systems · Climate policy · Development</p>
+        <h1 id="heroName">Ashutosh Dev</h1>
+        <p class="hero-tagline">Building the evidence that energy transitions in the Global South can stand on.</p>
+        <p class="hero-lede">
+          I'm a researcher and development practitioner working where <strong>energy engineering meets
+          policy and finance</strong>. My research spans household energy access under climate shocks in the
+          Hindu Kush Himalaya, electricity-market feedback from green-hydrogen fleets, geothermal plant
+          optimisation, and Nepal's transport and storage transitions — published in
+          <em>Energy Conversion and Management</em>, <em>Journal of Energy Storage</em> and
+          <em>Energy for Sustainable Development</em>, among others.
+        </p>
+        <p class="hero-lede">
+          In practice, I have delivered a national-scope <strong>MRV gap analysis for Nepal's carbon pricing
+          framework</strong> and a field impact assessment of electric cooking across 1,000+ rural households.
+          I'm an MSc Renewable Energy Systems candidate at Te Herenga Waka — Victoria University of Wellington,
+          on a New Zealand Government scholarship.
+        </p>
+        <div class="hero-actions">
+          <a href="#research" class="btn btn-amber">Explore my research <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a href="#publications" class="btn btn-ghost-light">Publications</a>
+          <a href="assets/resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost-light">CV <svg class="icon"><use href="#i-download"/></svg></a>
+        </div>
       </div>
-      <ul class="hero-facts">
-        <li><span>Focus</span>Energy transition · Carbon markets &amp; MRV · Climate adaptation policy</li>
-        <li><span>Methods</span>CFD &amp; systems modelling · Household field surveys · Geospatial analysis</li>
-        <li><span>Open to</span>Doctoral research positions · Consulting engagements with development institutions</li>
-        <li><span>Based</span>Wellington, New Zealand · Kathmandu, Nepal</li>
-      </ul>
+      <figure class="hero-portrait reveal d2">
+        <div class="portrait-ring" aria-hidden="true"></div>
+        <div class="portrait-arch">
+          <img src="assets/headshot.jpg" alt="Ashutosh Dev presenting research" width="400" height="400"
+               onerror="this.closest('figure').style.display='none';">
+        </div>
+        <figcaption class="portrait-tag">
+          <svg class="icon"><use href="#i-pin"/></svg>
+          <span><strong>Wellington · Kathmandu</strong>Open to doctoral roles &amp; advisory work</span>
+        </figcaption>
+      </figure>
     </div>
-    <figure class="hero-portrait reveal reveal-delay-1">
-      <img src="assets/headshot.jpg" alt="Portrait of Ashutosh Dev"
-           onerror="this.closest('figure').style.display='none';">
-      <figcaption>Wellington, New Zealand · Kathmandu, Nepal</figcaption>
-    </figure>
+
+    <dl class="hero-facts reveal d3">
+      <div><dt>Focus</dt><dd>Energy access &amp; resilience · Power markets &amp; hydrogen · Carbon markets &amp; MRV</dd></div>
+      <div><dt>Methods</dt><dd>Causal machine learning · Process simulation &amp; optimisation · System dynamics · CFD · Field surveys</dd></div>
+      <div><dt>Open to</dt><dd>Doctoral research positions · Consulting with development institutions</dd></div>
+      <div><dt>Regions</dt><dd>Nepal &amp; the Hindu Kush Himalaya · South Asia · Europe · Aotearoa New Zealand</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- ═══════════ 01 · PUBLICATIONS ═══════════ -->
-<section id="publications" class="band band-tint">
+<!-- ═══════════ 01 · RESEARCH ═══════════ -->
+<section id="research" class="section band-paper" aria-labelledby="researchTitle">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="section-no">01 — Research</p>
-      <h2>Academic Publications</h2>
-      <p class="section-sub">
-        The list below is rendered live by <a href="https://bibbase.org" target="_blank" rel="noopener">BibBase</a>
-        from my Zotero library — new papers appear automatically. Also on
-        <a href="https://scholar.google.com/citations?user=attWSMsAAAAJ" target="_blank" rel="noopener">Google&nbsp;Scholar</a>.
-      </p>
+      <div>
+        <p class="section-no">01 — Research</p>
+        <h2 id="researchTitle">Four questions I keep <em>coming back to</em></h2>
+      </div>
+      <p class="section-sub">Each theme links to work you can explore below — interactive panels built from the papers' own results, with full citations.</p>
     </div>
 
-    <!-- BibBase publication list (Zotero-backed). Scrollable panel. -->
-    <div class="bibbase-scroller reveal" id="bibbaseScroller" tabindex="0">
-      <p class="loading-note" id="bibbaseNote">Loading publication list…</p>
-      <script src="https://bibbase.org/show?bib=https%3A%2F%2Fapi.zotero.org%2Fusers%2F18423835%2Fcollections%2FNDPBJ35N%2Fitems%3Fkey%3DtNHqMVAuVDGaGqoYXyggZeWw%26format%3Dbibtex%26limit%3D100&jsonp=1"></script>
-      <noscript>
-        View my publications on
-        <a href="https://scholar.google.com/citations?user=attWSMsAAAAJ">Google Scholar</a>.
-      </noscript>
+    <div class="themes">
+      <a class="theme reveal" href="#case-hkh" data-case-link="case-hkh">
+        <svg class="theme-art" viewBox="0 0 96 96" aria-hidden="true">
+          <circle class="ring" cx="48" cy="48" r="46"/>
+          <path class="ln" d="M12 70 32 38l10 15 8-11 20 28z"/>
+          <path class="ln" d="M28 70v-9h10v9M33 61v-4"/>
+          <rect class="fl" x="31" y="64" width="4" height="3" rx="0.5"/>
+          <path class="ln" d="M60 22a7 7 0 0 1 13.6-2.2A6 6 0 1 1 76 31H61a5 5 0 0 1-1-9z"/>
+          <path class="hl" d="m68 32-3 6h4l-3 6"/>
+          <path class="ln" d="M74 76h10M12 76h44"/>
+        </svg>
+        <h3>Energy access &amp; climate resilience</h3>
+        <p>Does modern energy protect household welfare when floods, droughts and landslides strike mountain communities?</p>
+        <span class="theme-links"><span class="chip">Hindu Kush Himalaya</span><span class="chip">Causal ML</span></span>
+      </a>
+      <a class="theme reveal d1" href="#case-h2" data-case-link="case-h2">
+        <svg class="theme-art" viewBox="0 0 96 96" aria-hidden="true">
+          <circle class="ring" cx="48" cy="48" r="46"/>
+          <path class="ln" d="M16 74V18M16 74h64"/>
+          <path class="ln" d="M20 66h12v-8h12v-8h10v-10h10v-14h12"/>
+          <path class="ln" d="M50 36v34" stroke-dasharray="3 4"/>
+          <path class="hl" d="M64 36v34M53 52h8M58 49l3 3-3 3"/>
+          <circle class="ln" cx="26" cy="30" r="5"/><circle class="ln" cx="40" cy="30" r="5"/>
+          <path class="ln" d="M31 30h4"/>
+        </svg>
+        <h3>Power markets &amp; green hydrogen</h3>
+        <p>How do flexible electrolyser fleets move the electricity prices their own business cases depend on?</p>
+        <span class="theme-links"><span class="chip">Netherlands</span><span class="chip">EU rules</span></span>
+      </a>
+      <a class="theme reveal d2" href="#case-geo" data-case-link="case-geo">
+        <svg class="theme-art" viewBox="0 0 96 96" aria-hidden="true">
+          <circle class="ring" cx="48" cy="48" r="46"/>
+          <path class="ln" d="M10 58h76"/>
+          <path class="ln" d="M14 66h68M20 74h56" opacity=".5"/>
+          <path class="hl" d="M34 58v26M62 58v26"/>
+          <rect class="ln" x="40" y="38" width="20" height="20" rx="2"/>
+          <path class="ln" d="M60 46h10v12M24 58V44h16"/>
+          <path class="ln" d="M28 36c0-4 4-4 4-8s-4-4-4-8M36 30c0-4 4-4 4-8"/>
+          <circle class="hl" cx="70" cy="34" r="7"/><path class="hl" d="m70 27v14M63 34h14"/>
+        </svg>
+        <h3>Geothermal &amp; thermal engineering</h3>
+        <p>Optimising geothermal power under gas disturbance, and storing solar heat for cooking after sunset.</p>
+        <span class="theme-links"><span class="chip">Optimisation</span><span class="chip">CFD</span></span>
+      </a>
+      <a class="theme reveal d3" href="#more-research" data-case-link="">
+        <svg class="theme-art" viewBox="0 0 96 96" aria-hidden="true">
+          <circle class="ring" cx="48" cy="48" r="46"/>
+          <circle class="ln" cx="26" cy="60" r="8"/><circle class="ln" cx="58" cy="60" r="8"/>
+          <path class="ln" d="M26 60l10-17h12l10 17M36 43h-6M48 43l-3-8h-5"/>
+          <rect class="ln" x="64" y="24" width="18" height="11" rx="2"/><path class="hl" d="M73 26.5l-2 3h3l-2 3"/><path class="ln" d="M82 28v3"/>
+          <path class="hl" d="M14 78c6-5 12 5 18 0s12 5 18 0 12 5 18 0 10 4 14 0"/>
+        </svg>
+        <h3>Mobility, storage &amp; grid transitions</h3>
+        <p>Why Nepal's two-wheelers stall, and how second-life batteries could carry surplus monsoon hydropower.</p>
+        <span class="theme-links"><span class="chip">System dynamics</span><span class="chip">Nepal</span></span>
+      </a>
+    </div>
+
+    <div class="subhead-row reveal">
+      <div>
+        <p class="label">Selected work, explained</p>
+        <h3 class="subhead">Explore three studies</h3>
+      </div>
+      <p>Drag the sliders and switch views — every number comes from the papers.</p>
+    </div>
+
+    <div class="case-tabs" role="tablist" aria-label="Case studies" id="caseTabs">
+      <button class="case-tab" role="tab" id="tab-hkh" aria-controls="case-hkh" aria-selected="true">
+        <span class="case-tab-icon"><svg class="icon"><use href="#i-mountain"/></svg></span>
+        <span><span class="case-tab-title">Energy access under climate shocks</span><span class="case-tab-meta">Hindu Kush Himalaya · Under review</span></span>
+      </button>
+      <button class="case-tab" role="tab" id="tab-geo" aria-controls="case-geo" aria-selected="false">
+        <span class="case-tab-icon"><svg class="icon"><use href="#i-geo"/></svg></span>
+        <span><span class="case-tab-title">Geothermal power under CO₂ disturbance</span><span class="case-tab-meta">Energy Convers. Manag. · 2026</span></span>
+      </button>
+      <button class="case-tab" role="tab" id="tab-h2" aria-controls="case-h2" aria-selected="false">
+        <span class="case-tab-icon"><svg class="icon"><use href="#i-h2"/></svg></span>
+        <span><span class="case-tab-title">Electrolysers that raise their own power price</span><span class="case-tab-meta">Netherlands · Under review</span></span>
+      </button>
+    </div>
+
+    <div class="cases" id="cases">
+
+      <!-- ─────────── CASE A · HKH ─────────── -->
+      <article class="case" id="case-hkh" role="tabpanel" aria-labelledby="tab-hkh"
+               data-pub-match="Evaluating Energy Access as Adaptive Infrastructure">
+        <header class="case-head">
+          <div class="contours" aria-hidden="true"></div>
+          <div class="case-head-inner">
+            <div>
+              <div class="case-status"><span class="badge badge-review js-status">Under review</span><span class="badge badge-venue js-venue">Household survey · 4 countries</span></div>
+              <h3>Does energy access protect households when climate shocks hit?</h3>
+              <p class="case-paper">Evaluating Energy Access as Adaptive Infrastructure: A Double Machine Learning Assessment of Energy Access, Climate Shocks, Household Welfare, and the Asymmetric Loss Pattern in the Hindu Kush Himalaya
+                <span class="authors"><b>Ashutosh Dev</b>, Alan Brent, Timothy Anderson, Gokarna Bahadur Thapa</span></p>
+              <div class="case-actions">
+                <a class="btn btn-amber btn-sm" href="Figure12_Interactive_Map.html" target="_blank" rel="noopener"><svg class="icon"><use href="#i-map"/></svg> Explore the live district map</a>
+                <a class="btn btn-ghost-light btn-sm js-doi" href="#" hidden target="_blank" rel="noopener"><svg class="icon"><use href="#i-doc"/></svg> Read the paper</a>
+                <button class="btn btn-ghost-light btn-sm" data-copy-bib="Evaluating Energy Access as Adaptive Infrastructure"><svg class="icon"><use href="#i-copy"/></svg> Copy BibTeX</button>
+              </div>
+            </div>
+            <!-- illustration: the energy-tier ladder under a storm -->
+            <svg class="case-art" viewBox="0 0 380 240" role="img" aria-label="Illustration: five energy tiers as rising steps, from firewood to clean cooking, beneath a storm cloud">
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 220h340" stroke="rgba(255,255,255,.25)"/>
+                <path d="M30 220v-30h64v-30h64v-30h64v-30h64v-30h56" stroke="#E2A23B" stroke-width="2"/>
+                <g stroke="rgba(255,255,255,.85)" stroke-width="1.6">
+                  <path d="M52 208c0-6 6-7 6-14 3 4 6 6 6 11a6 6 0 0 1-12 3z"/><path d="M48 212h20"/>
+                  <path d="M122 166h12v12h-12zM128 166v-6M125 160h6"/>
+                  <path d="M186 140a8 8 0 1 1 10 7.7V152h-6v-4.3A8 8 0 0 1 186 140zM189 155h4"/>
+                  <path d="M254 104h14v12h-14zM258 104v-5M264 104v-5M261 116v8"/>
+                  <rect x="316" y="72" width="24" height="16" rx="3"/><path d="M322 72c0-4 3-4 3-7M330 72c0-4 3-4 3-7"/>
+                </g>
+                <g fill="#E7EDF1" stroke="none" font-family="IBM Plex Mono, monospace" font-size="10">
+                  <text x="40" y="236">TIER 1</text><text x="104" y="236">2</text><text x="168" y="236">3</text><text x="232" y="236">4</text><text x="296" y="236" fill="#E2A23B">5 · CLEAN</text>
+                </g>
+                <path d="M244 42a14 14 0 0 1 27-5 11 11 0 1 1 6 21h-30a9 9 0 0 1-3-16z" stroke="rgba(255,255,255,.7)" stroke-width="1.6"/>
+                <path d="m262 60-5 10h7l-5 10" stroke="#E2A23B" stroke-width="2"/>
+                <path d="M246 64l-4 8M282 64l-4 8M292 62l-4 8" stroke="rgba(255,255,255,.45)" stroke-width="1.4"/>
+              </g>
+            </svg>
+          </div>
+        </header>
+
+        <div class="case-body">
+          <div class="case-row">
+            <div class="case-q">
+              <span class="label">The question</span>
+              <p>Across the Hindu Kush Himalaya, extreme climate exposure falls on some of the most energy-poor households on Earth. Does modern energy keep its welfare advantage when shocks are severe — or does it mainly lift the baseline?</p>
+              <p>The study tests two ideas: a <strong>Buffer Hypothesis</strong> (the advantage persists under severe shocks) and an <strong>Asymmetric Loss Hypothesis</strong> (better-off households have more to lose, so the advantage narrows).</p>
+            </div>
+            <div>
+              <span class="label">Approach</span>
+              <ol class="pipeline">
+                <li><span class="step-icon"><svg class="icon"><use href="#i-survey"/></svg></span><div><strong>8,083 households, four river basins</strong><span>ICIMOD household survey across 21 districts in Nepal, India, Pakistan and China.</span></div></li>
+                <li><span class="step-icon"><svg class="icon"><use href="#i-gauge"/></svg></span><div><strong>Two indices</strong><span>An Energy Tier Index (cooking, lighting, electricity) and a 0–100 Climate Shock Index (event count × peak severity).</span></div></li>
+                <li><span class="step-icon"><svg class="icon"><use href="#i-ml"/></svg></span><div><strong>Double Machine Learning</strong><span>Flexible adjustment for wealth and household traits, with district fixed effects and cluster-indexed cross-fitting.</span></div></li>
+                <li><span class="step-icon"><svg class="icon"><use href="#i-shield"/></svg></span><div><strong>Stress-tested</strong><span>Omitted-confounder sensitivity, reverse-causality and falsification checks; results read as adjusted associations.</span></div></li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- explorable -->
+          <div class="explorable" id="exHkh">
+            <div class="ex-head">
+              <div class="ex-title">How the energy advantage changes as shocks intensify<small>Top energy tier (Tier 5) vs bottom tier (Tier 1), food-consumption value</small></div>
+              <div class="seg" role="group" aria-label="View">
+                <button type="button" data-view="model" aria-pressed="true">Model estimate</button>
+                <button type="button" data-view="raw" aria-pressed="false">Raw comparison</button>
+              </div>
+            </div>
+            <div data-panel="model">
+              <div class="ex-readout"><span class="ex-big" id="hkhBig">+24%</span><span class="ex-caption" id="hkhCaption">model-implied advantage of Tier 5 over Tier 1 households, within districts, at a Climate Shock Index of 31 (the sample mean).</span></div>
+              <div class="slider-row">
+                <label for="hkhCsi">Climate Shock Index</label>
+                <input type="range" id="hkhCsi" min="0" max="50" step="1" value="31" aria-describedby="hkhCaption">
+                <output for="hkhCsi" id="hkhCsiOut">31</output>
+              </div>
+              <div class="chart" id="hkhLine" aria-hidden="true"></div>
+              <div class="legend"><span><i></i>Model-implied advantage</span><span><i class="band"></i>95% CI includes zero (CSI ≥ 47)</span></div>
+              <details class="data-table">
+                <summary>View as table</summary>
+                <div class="table-scroll"><table>
+                  <thead><tr><th>Climate Shock Index</th><th>Implied Tier 5 vs Tier 1 advantage</th></tr></thead>
+                  <tbody><tr><td>0</td><td>+39%</td></tr><tr><td>10</td><td>+34%</td></tr><tr><td>20</td><td>+29%</td></tr><tr><td>30.6 (mean)</td><td>+24% [95% CI 8, 42]</td></tr><tr><td>40</td><td>+19.5% [3, 38]</td></tr><tr><td>47</td><td>+16% (CI includes zero)</td></tr><tr><td>50</td><td>+15% (CI includes zero)</td></tr></tbody>
+                </table></div>
+              </details>
+              <p class="source-note">Computed from the preferred model's reported coefficients (per-tier effect 0.083 − 0.00097 × CSI, four tier steps). Bracketed intervals are the paper's. Estimates beyond CSI 50 are not interpreted because few top-tier households face such shocks.</p>
+            </div>
+            <div data-panel="raw" hidden>
+              <div class="ex-readout"><span class="ex-big">101% → 38%</span><span class="ex-caption">Unadjusted gap between top- and bottom-quintile households shrinks from the mildest to the most severe shock group.</span></div>
+              <div class="chart" id="hkhBars" aria-hidden="true"></div>
+              <div class="legend"><span><i class="dot"></i>Gap, quintile 5 vs quintile 1</span><span><i class="whisker"></i>95% bootstrap CI</span></div>
+              <details class="data-table">
+                <summary>View as table</summary>
+                <div class="table-scroll"><table>
+                  <thead><tr><th>Shock group (CSI)</th><th>Gap (Q5 vs Q1)</th><th>95% CI</th><th>Households</th></tr></thead>
+                  <tbody><tr><td>0–15</td><td>101%</td><td>80–125</td><td>2,120</td></tr><tr><td>15–30</td><td>109%</td><td>94–125</td><td>2,815</td></tr><tr><td>30–40</td><td>78%</td><td>59–100</td><td>1,409</td></tr><tr><td>&gt; 40</td><td>38%</td><td>24–55</td><td>1,739</td></tr></tbody>
+                </table></div>
+              </details>
+              <p class="source-note">Descriptive comparison between different households, not adjusted for wealth or location — the model view does that.</p>
+            </div>
+          </div>
+
+          <div class="case-row">
+            <div>
+              <span class="label">Four basins · tap a pin</span>
+              <svg class="diagram" id="basinMap" viewBox="0 0 560 250" role="group" aria-label="Schematic map of the four study basins along the Himalayan arc">
+                <path d="M20 70C120 70 200 150 300 178S470 190 540 140" fill="none" stroke="#D3CEC3" stroke-width="26" stroke-linecap="round" opacity=".55"/>
+                <g fill="none" stroke="#7C8791" stroke-width="1.3" stroke-linejoin="round" opacity=".8">
+                  <path d="m60 74 10-16 10 16M150 100l12-18 12 18M228 150l10-16 10 16M378 186l10-16 10 16M480 164l10-16 10 16"/>
+                </g>
+                <g class="basin" tabindex="0" role="button" data-basin="indus" aria-label="Upper Indus, Pakistan">
+                  <circle class="halo" cx="92" cy="78" r="18"/><circle class="pin" cx="92" cy="78" r="8"/>
+                  <text x="92" y="44" text-anchor="middle">Upper Indus</text><text class="sub" x="92" y="58" text-anchor="middle">Pakistan</text>
+                </g>
+                <g class="basin active" tabindex="0" role="button" data-basin="koshi" aria-label="Koshi, Nepal">
+                  <circle class="halo" cx="292" cy="176" r="18"/><circle class="pin" cx="292" cy="176" r="8"/>
+                  <text x="292" y="212" text-anchor="middle">Koshi</text><text class="sub" x="292" y="226" text-anchor="middle">Nepal</text>
+                </g>
+                <g class="basin" tabindex="0" role="button" data-basin="brahmaputra" aria-label="Eastern Brahmaputra, India">
+                  <circle class="halo" cx="420" cy="186" r="18"/><circle class="pin" cx="420" cy="186" r="8"/>
+                  <text x="420" y="222" text-anchor="middle">E. Brahmaputra</text><text class="sub" x="420" y="236" text-anchor="middle">India</text>
+                </g>
+                <g class="basin" tabindex="0" role="button" data-basin="salween" aria-label="Salween–Mekong, China">
+                  <circle class="halo" cx="520" cy="146" r="18"/><circle class="pin" cx="520" cy="146" r="8"/>
+                  <text x="488" y="108" text-anchor="middle">Salween–Mekong</text><text class="sub" x="488" y="124" text-anchor="middle">China</text>
+                </g>
+                <text x="20" y="246" font-size="11" fill="#7C8791" font-family="IBM Plex Mono, monospace">SCHEMATIC · NOT TO SCALE</text>
+              </svg>
+              <div class="basin-card" id="basinCard" aria-live="polite">
+                <h4>Koshi, Nepal</h4>
+                <div class="basin-stats">
+                  <div><b>2,310</b>households</div><div><b>2.70</b>mean energy tier index</div><div><b>39.1</b>mean shock index</div><div><b>93.0%</b>cooking-deprived</div><div><b>99.5%</b>reported a shock</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <span class="label">Key findings</span>
+              <div class="tiles two">
+                <div class="tile"><span class="tile-value">+17%</span><span class="tile-label">higher food-consumption value, top vs bottom energy tier, comparing households within districts</span></div>
+                <div class="tile"><span class="tile-value">≈5%</span><span class="tile-label">advantage per energy-tier step after adjusting for wealth and location</span></div>
+                <div class="tile"><span class="tile-value">21%</span><span class="tile-label">of households report the most intense shocks — where the energy advantage becomes statistically undetectable</span></div>
+                <div class="tile"><span class="tile-value">Tier 5</span><span class="tile-label">the narrowing sits in the top tier, the only one where most households cook with clean fuel</span></div>
+              </div>
+              <p class="source-note">Survey fielded 2011–2013; estimates are cross-sectional adjusted associations, tested for sensitivity to omitted confounders.</p>
+            </div>
+          </div>
+
+          <div>
+            <span class="label">Why it matters</span>
+            <ul class="implications">
+              <li><svg class="icon"><use href="#i-pot"/></svg><strong>Value energy for what it delivers</strong>Energy access — clean cooking above all — raises baseline welfare, but it is not insurance against severe shocks.</li>
+              <li><svg class="icon"><use href="#i-flame"/></svg><strong>Complete the clean-cooking switch</strong>Gains concentrate at the full move to clean fuel, not at intermediate stove upgrades.</li>
+              <li><svg class="icon"><use href="#i-shield"/></svg><strong>Pair it with shock-responsive support</strong>Adaptation programmes should combine energy investment with support that scales up — and keeps services running — when hazards strike.</li>
+            </ul>
+          </div>
+
+          <div class="cite">
+            <p class="js-cite-text"><b>Cite:</b> Dev, A., Brent, A., Anderson, T., &amp; Thapa, G. B. (2026). Evaluating energy access as adaptive infrastructure: A double machine learning assessment of energy access, climate shocks, household welfare, and the asymmetric loss pattern in the Hindu Kush Himalaya. <i>Manuscript under review.</i></p>
+            <div class="cite-actions"><button class="btn btn-line btn-sm" data-copy-bib="Evaluating Energy Access as Adaptive Infrastructure"><svg class="icon"><use href="#i-copy"/></svg> BibTeX</button></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ─────────── CASE B · GEOTHERMAL ─────────── -->
+      <article class="case" id="case-geo" role="tabpanel" aria-labelledby="tab-geo"
+               data-pub-match="Surrogate-assisted optimisation of a dual-source geothermal">
+        <header class="case-head">
+          <div class="contours" aria-hidden="true"></div>
+          <div class="case-head-inner">
+            <div>
+              <div class="case-status"><span class="badge badge-published js-status">Published</span><span class="badge badge-venue js-venue">Energy Conversion and Management · 2026</span></div>
+              <h3>Keeping a geothermal plant at its best as the gas mix shifts</h3>
+              <p class="case-paper">Surrogate-assisted optimisation of a dual-source geothermal organic Rankine cycle under CO₂/NCG variability: optimal split-ratio and setpoints
+                <span class="authors"><b>Ashutosh Dev</b>, Anu Choudhary, John G. Burnell, Ramesh Kumar Rayudu</span></p>
+              <div class="case-actions">
+                <a class="btn btn-amber btn-sm js-doi" href="https://doi.org/10.1016/j.enconman.2026.121872" target="_blank" rel="noopener"><svg class="icon"><use href="#i-doc"/></svg> Read the paper</a>
+                <button class="btn btn-ghost-light btn-sm" data-copy-bib="Surrogate-assisted optimisation of a dual-source geothermal"><svg class="icon"><use href="#i-copy"/></svg> Copy BibTeX</button>
+              </div>
+            </div>
+            <svg class="case-art" viewBox="0 0 380 240" role="img" aria-label="Illustration: a geothermal well feeding a flash separator, two heat exchangers and a turbine">
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 196h360" stroke="rgba(255,255,255,.25)"/>
+                <path d="M10 210h360M10 224h360" stroke="rgba(255,255,255,.1)"/>
+                <path d="M60 236V150" stroke="#E2A23B" stroke-width="3"/>
+                <rect x="44" y="110" width="32" height="44" rx="14" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/>
+                <path d="M60 110V70h90M60 154v26h90" stroke="rgba(255,255,255,.6)" stroke-width="1.6"/>
+                <rect x="150" y="54" width="56" height="32" rx="4" stroke="#E2A23B" stroke-width="1.8"/>
+                <rect x="150" y="164" width="56" height="32" rx="4" stroke="#E2A23B" stroke-width="1.8"/>
+                <path d="M206 70h50v46M206 180h50v-54" stroke="#8EC3EA" stroke-width="2"/>
+                <path d="M256 121h28" stroke="#8EC3EA" stroke-width="3"/>
+                <path d="M284 100v42l40 12V88z" stroke="rgba(255,255,255,.85)" stroke-width="1.6"/>
+                <circle cx="348" cy="121" r="14" stroke="#E2A23B" stroke-width="1.8"/><path d="m350 112-5 9h6l-5 9" stroke="#E2A23B" stroke-width="1.6"/>
+                <path d="M90 52c0-6 5-6 5-12s-5-6-5-12M104 52c0-6 5-6 5-12" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>
+                <circle cx="118" cy="66" r="2.5" fill="rgba(255,255,255,.55)" stroke="none"/><circle cx="130" cy="73" r="2" fill="rgba(255,255,255,.55)" stroke="none"/>
+                <g fill="#E7EDF1" stroke="none" font-family="IBM Plex Mono, monospace" font-size="10">
+                  <text x="160" y="46">E1 · STEAM</text><text x="160" y="214">E2 · BRINE</text><text x="282" y="80">TURBINE</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </header>
+
+        <div class="case-body">
+          <div class="case-row">
+            <div class="case-q">
+              <span class="label">The question</span>
+              <p>Geothermal plants are increasingly asked to run flexibly, but the steam they draw carries non-condensable gases such as CO₂ that degrade heat transfer. How should operators re-tune a flash-binary plant as CO₂ rises?</p>
+              <p>The key lever is the <strong>split ratio</strong>: the share of the organic working fluid (n-pentane) sent to the steam-side heater rather than the brine-side heater.</p>
+            </div>
+            <div>
+              <span class="label">Approach</span>
+              <ol class="pipeline">
+                <li><span class="step-icon"><svg class="icon"><use href="#i-process"/></svg></span><div><strong>Physics-consistent process model</strong><span>A dual-source flash-binary ORC built in DWSIM, an open-source process simulator.</span></div></li>
+                <li><span class="step-icon"><svg class="icon"><use href="#i-grid"/></svg></span><div><strong>5,000 simulated operating points</strong><span>Latin Hypercube sampling across flows, split ratio and CO₂ content.</span></div></li>
+                <li><span class="step-icon"><svg class="icon"><use href="#i-tree"/></svg></span><div><strong>Random Forest surrogate</strong><span>R² = 0.959, RMSE = 283.4 kW, MAPE = 0.39% on held-out runs, with auditable feature importance.</span></div></li>
+                <li><span class="step-icon"><svg class="icon"><use href="#i-target"/></svg></span><div><strong>Hybrid optimiser (PCH-ES)</strong><span>Differential Evolution for global search, Powell refinement to finish; every optimum re-verified in DWSIM.</span></div></li>
+                <li><span class="step-icon"><svg class="icon"><use href="#i-table"/></svg></span><div><strong>Operator lookup table</strong><span>Pre-computed setpoints for each CO₂ level, usable in existing plant control systems.</span></div></li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="explorable" id="exGeo">
+            <div class="ex-head">
+              <div class="ex-title">The operator's setpoint lookup<small>Choose the CO₂ content of the flashed steam — the plant re-balances</small></div>
+            </div>
+            <div class="slider-row">
+              <label for="geoCo2">CO₂ in steam</label>
+              <input type="range" id="geoCo2" min="0" max="5" step="1" value="0" aria-valuetext="0.5 percent">
+              <output for="geoCo2" id="geoCo2Out">0.5%</output>
+            </div>
+            <div class="case-row" style="margin-top:10px">
+              <svg class="diagram" id="geoDiagram" viewBox="0 0 560 280" role="img" aria-label="Diagram: n-pentane from the cycle pump splits between the steam heater E1 and the brine heater E2, then recombines to drive the turbine">
+                <defs>
+                  <linearGradient id="heatUp" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0" stop-color="#1F6AA5"/><stop offset=".45" stop-color="#1F6AA5"/><stop offset=".62" stop-color="#C27C12"/><stop offset="1" stop-color="#C27C12"/>
+                  </linearGradient>
+                </defs>
+                <g fill="none" stroke-linecap="butt">
+                  <path id="geoTop" d="M70 140C130 140 130 72 190 72H360C420 72 420 140 470 140" stroke="url(#heatUp)" stroke-width="40" opacity=".85"/>
+                  <path id="geoBot" d="M70 140C130 140 130 208 190 208H360C420 208 420 140 470 140" stroke="url(#heatUp)" stroke-width="20" opacity=".85"/>
+                  <path class="flow" d="M70 140C130 140 130 72 190 72H360C420 72 420 140 470 140" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+                  <path class="flow" d="M70 140C130 140 130 208 190 208H360C420 208 420 140 470 140" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+                </g>
+                <rect x="200" y="38" width="150" height="68" rx="8" fill="#FFFFFF" fill-opacity=".9" stroke="#0E2533" stroke-width="1.6"/>
+                <rect x="200" y="174" width="150" height="68" rx="8" fill="#FFFFFF" fill-opacity=".9" stroke="#0E2533" stroke-width="1.6"/>
+                <text x="275" y="68" text-anchor="middle" font-size="16" font-weight="600" fill="#14212B">E1 · steam heater</text>
+                <text x="275" y="90" text-anchor="middle" font-size="14" fill="#4F5B66" id="geoE1Share">67.1% of pentane</text>
+                <text x="275" y="204" text-anchor="middle" font-size="16" font-weight="600" fill="#14212B">E2 · brine heater</text>
+                <text x="275" y="226" text-anchor="middle" font-size="14" fill="#4F5B66" id="geoE2Share">32.9% of pentane</text>
+                <!-- steam in, with CO2 bubbles -->
+                <path d="M275 2v34" stroke="#7C8791" stroke-width="2" marker-end="none"/>
+                <path d="m270 30 5 8 5-8" fill="none" stroke="#7C8791" stroke-width="2"/>
+                <g id="geoBubbles" fill="none" stroke="#C27C12" stroke-width="1.5"></g>
+                <text x="288" y="20" font-size="14" fill="#4F5B66">Flash steam + CO₂</text>
+                <path d="M275 278v-34" stroke="#7C8791" stroke-width="2"/>
+                <path d="m270 250 5-8 5 8" fill="none" stroke="#7C8791" stroke-width="2"/>
+                <text x="288" y="270" font-size="14" fill="#4F5B66">Hot brine</text>
+                <!-- pump & turbine -->
+                <circle cx="50" cy="140" r="20" fill="#FFFFFF" stroke="#0E2533" stroke-width="1.6"/>
+                <path d="M42 140h16M52 134l6 6-6 6" fill="none" stroke="#0E2533" stroke-width="1.6"/>
+                <text x="50" y="182" text-anchor="middle" font-size="14" fill="#4F5B66">Pump</text>
+                <text x="50" y="200" text-anchor="middle" font-size="14" fill="#14212B" font-weight="600" id="geoPentane">317 kg/s</text>
+                <path d="M470 116v48l46 14V102z" fill="#FFFFFF" stroke="#0E2533" stroke-width="1.6"/>
+                <text x="493" y="94" text-anchor="middle" font-size="14" fill="#4F5B66">Turbine</text>
+                <text x="493" y="204" text-anchor="middle" font-size="19" font-weight="600" fill="#14212B" id="geoPower">27.6 MW</text>
+                <text x="493" y="222" text-anchor="middle" font-size="14" fill="#4F5B66">net power</text>
+              </svg>
+              <div>
+                <div class="ex-readout"><span class="ex-big" id="geoSR">SR* 0.671</span><span class="ex-caption" id="geoSRcap">optimal split ratio at 0.5% CO₂ — about two-thirds of the pentane goes to the steam heater.</span></div>
+                <div class="tiles two" id="geoTiles">
+                  <div class="tile"><span class="tile-value" id="geoTileP">317<small>kg/s</small></span><span class="tile-label">optimal pentane circulation</span></div>
+                  <div class="tile"><span class="tile-value" id="geoTileB">268<small>kg/s</small></span><span class="tile-label">optimal brine flow</span></div>
+                  <div class="tile"><span class="tile-value" id="geoTileW">27,612<small>kW</small></span><span class="tile-label">net power, verified in DWSIM</span></div>
+                  <div class="tile"><span class="tile-value" id="geoTileE">20.3<small>%</small></span><span class="tile-label">ORC first-law efficiency</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="case-row" style="grid-template-columns:1fr 1fr;margin-top:18px">
+              <div><span class="ex-title" style="font-size:.9rem">Net power vs CO₂</span><div class="chart" id="geoPowerChart" aria-hidden="true"></div></div>
+              <div><span class="ex-title" style="font-size:.9rem">Optimal split ratio vs CO₂</span><div class="chart" id="geoSrChart" aria-hidden="true"></div></div>
+            </div>
+            <details class="data-table">
+              <summary>View the setpoint table</summary>
+              <div class="table-scroll"><table>
+                <thead><tr><th>CO₂</th><th>SR*</th><th>Pentane (kg/s)</th><th>Brine (kg/s)</th><th>Net power (kW)</th><th>Efficiency</th></tr></thead>
+                <tbody>
+                  <tr><td>0.5%</td><td>0.671</td><td>317</td><td>268</td><td>27,612</td><td>20.3%</td></tr>
+                  <tr><td>1.0%</td><td>0.681</td><td>315</td><td>270</td><td>27,098</td><td>20.2%</td></tr>
+                  <tr><td>1.5%</td><td>0.689</td><td>313</td><td>272</td><td>26,310</td><td>20.1%</td></tr>
+                  <tr><td>2.0%</td><td>0.698</td><td>311</td><td>274</td><td>25,540</td><td>19.9%</td></tr>
+                  <tr><td>2.5%</td><td>0.704</td><td>309</td><td>276</td><td>24,745</td><td>19.8%</td></tr>
+                  <tr><td>3.0%</td><td>0.710</td><td>307</td><td>278</td><td>23,921</td><td>19.7%</td></tr>
+                </tbody>
+              </table></div>
+            </details>
+            <p class="source-note">Six DWSIM-verified optima from the paper's setpoint table. Values are specific to the modelled plant (5.00 bar separator, n-pentane) and must be re-derived for other installations; the method transfers.</p>
+          </div>
+
+          <div class="case-row">
+            <div>
+              <span class="label">Key findings</span>
+              <div class="tiles two">
+                <div class="tile"><span class="tile-value">0.671 → 0.710</span><span class="tile-label">the optimal split ratio is a disturbance-indexed band, not a fixed design point</span></div>
+                <div class="tile"><span class="tile-value">−13%</span><span class="tile-label">net power across the CO₂ range (27.6 → 23.9 MW) — a thermal-capacity effect</span></div>
+                <div class="tile"><span class="tile-value">19.7–20.3%</span><span class="tile-label">first-law efficiency stays flat throughout</span></div>
+                <div class="tile"><span class="tile-value">315–320<small>kg/s</small></span><span class="tile-label">a "thermodynamic knee" in pentane circulation; beyond it pumping yields diminishing returns</span></div>
+              </div>
+            </div>
+            <div>
+              <span class="label">Why it matters</span>
+              <ul class="implications" style="grid-template-columns:1fr">
+                <li><svg class="icon"><use href="#i-table"/></svg><strong>Adapt without new software</strong>A pre-computed lookup lets operators re-tune setpoints from a measured CO₂ level through existing control systems — no real-time modelling.</li>
+                <li><svg class="icon"><use href="#i-cycle"/></svg><strong>A transferable template</strong>The sampling–surrogate–optimisation pipeline can be re-run for other plants, scales and working fluids.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cite">
+            <p class="js-cite-text"><b>Cite:</b> Dev, A., Choudhary, A., Burnell, J. G., &amp; Rayudu, R. K. (2026). Surrogate-assisted optimisation of a dual-source geothermal organic Rankine cycle under CO₂/NCG variability: Optimal split-ratio and setpoints. <i>Energy Conversion and Management, 367</i>, 121872. <a href="https://doi.org/10.1016/j.enconman.2026.121872" target="_blank" rel="noopener">doi.org/10.1016/j.enconman.2026.121872</a></p>
+            <div class="cite-actions"><button class="btn btn-line btn-sm" data-copy-bib="Surrogate-assisted optimisation of a dual-source geothermal"><svg class="icon"><use href="#i-copy"/></svg> BibTeX</button></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ─────────── CASE C · ELECTROLYSERS ─────────── -->
+      <article class="case" id="case-h2" role="tabpanel" aria-labelledby="tab-h2"
+               data-pub-match="Self-cannibalisation of electrolyser fleets">
+        <header class="case-head">
+          <div class="contours" aria-hidden="true"></div>
+          <div class="case-head-inner">
+            <div>
+              <div class="case-status"><span class="badge badge-review js-status">Under review</span><span class="badge badge-venue js-venue">Pre-registered on OSF</span></div>
+              <h3>When green-hydrogen fleets raise their own electricity price</h3>
+              <p class="case-paper">Self-cannibalisation of electrolyser fleets: market feedback, support gaps and EU certification rules in the Dutch day-ahead market
+                <span class="authors"><b>Ashutosh Dev</b>, Alan Brent, Timothy Anderson</span></p>
+              <div class="case-actions">
+                <a class="btn btn-amber btn-sm" href="https://doi.org/10.17605/osf.io/96nxc" target="_blank" rel="noopener"><svg class="icon"><use href="#i-doc"/></svg> Pre-registration</a>
+                <a class="btn btn-ghost-light btn-sm js-doi" href="#" hidden target="_blank" rel="noopener"><svg class="icon"><use href="#i-doc"/></svg> Read the paper</a>
+                <button class="btn btn-ghost-light btn-sm" data-copy-bib="Self-cannibalisation of electrolyser fleets"><svg class="icon"><use href="#i-copy"/></svg> Copy BibTeX</button>
+              </div>
+            </div>
+            <svg class="case-art" viewBox="0 0 380 240" role="img" aria-label="Illustration: a stepped electricity supply curve; adding electrolyser demand shifts demand right and lifts the clearing price">
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M40 20v190h320" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
+                <path d="M40 196h60v-14h50v-16h40v-24h40v-34h50v-50h40" stroke="#8EC3EA" stroke-width="2.2"/>
+                <path d="M150 30v176" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-dasharray="5 6"/>
+                <path d="M226 30v176" stroke="#E2A23B" stroke-width="2"/>
+                <path d="M158 120h56" stroke="#E2A23B" stroke-width="1.6"/><path d="m206 114 8 6-8 6" stroke="#E2A23B" stroke-width="1.6"/>
+                <circle cx="150" cy="166" r="5" fill="#0E2533" stroke="rgba(255,255,255,.8)" stroke-width="1.6"/>
+                <circle cx="226" cy="142" r="5" fill="#E2A23B" stroke="#0E2533" stroke-width="2"/>
+                <path d="M30 166h-6M30 142h-6" stroke="rgba(255,255,255,.4)"/>
+                <path d="M18 162v-16" stroke="#E2A23B" stroke-width="1.6"/><path d="m14 150 4-5 4 5" stroke="#E2A23B" stroke-width="1.6"/>
+                <g fill="#E7EDF1" stroke="none" font-family="IBM Plex Mono, monospace" font-size="10">
+                  <text x="98" y="26">DEMAND</text><text x="232" y="26" fill="#E2A23B">+ FLEET</text>
+                  <text x="286" y="40" fill="#8EC3EA">SUPPLY</text><text x="40" y="228">ELECTRICITY →</text><text x="268" y="228">PRICE ↑</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </header>
+
+        <div class="case-body">
+          <div class="case-row">
+            <div class="case-q">
+              <span class="label">The question</span>
+              <p>Electrolyser business cases — and the subsidy auctions built on them — assume each plant buys power at prevailing prices. A gigawatt-scale fleet runs in the same cheap hours. How far does it push those prices up, and do EU certification rules change that?</p>
+              <p>Case: planned Dutch fleets of <strong>0.5–4 GW</strong> in the day-ahead market, 2023–2025.</p>
+            </div>
+            <div>
+              <span class="label">Approach</span>
+              <ol class="pipeline">
+                <li><span class="step-icon"><svg class="icon"><use href="#i-chart"/></svg></span><div><strong>Price response from public data</strong><span>A within-day Dutch merit order estimated from ENTSO-E prices, load and wind and solar forecasts.</span></div></li>
+                <li><span class="step-icon"><svg class="icon"><use href="#i-check"/></svg></span><div><strong>Tested against real auctions</strong><span>The estimator is checked against reconstructed Iberian day-ahead auctions.</span></div></li>
+                <li><span class="step-icon"><svg class="icon"><use href="#i-factory"/></svg></span><div><strong>Competitive fleet equilibrium</strong><span>Unit-level electrolyser operation with hydrogen storage, compared with a price-taking plan.</span></div></li>
+                <li><span class="step-icon"><svg class="icon"><use href="#i-scale"/></svg></span><div><strong>EU certification rules</strong><span>Additionality, hourly vs monthly matching and the low-price clause, evaluated at fleet-induced prices.</span></div></li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="explorable" id="exH2">
+            <div class="ex-head">
+              <div class="ex-title">The self-cannibalisation effect, by fleet size<small>Extra electricity cost vs a price-taking plan (€/MWh) — tap a row</small></div>
+              <div class="seg" role="group" aria-label="Year">
+                <button type="button" data-year="2023" aria-pressed="false">2023</button>
+                <button type="button" data-year="2024" aria-pressed="true">2024</button>
+                <button type="button" data-year="2025" aria-pressed="false">2025</button>
+              </div>
+            </div>
+            <div class="ex-readout"><span class="ex-big" id="h2Big">+8.41 €/MWh</span><span class="ex-caption" id="h2Cap">for a 4 GW fleet in 2024 — central estimate; range 4.13–18.16 €/MWh.</span></div>
+            <div class="chart" id="h2Range" aria-hidden="true"></div>
+            <div class="legend"><span><i class="dot"></i>Central estimate</span><span><i class="whisker"></i>Low–high range</span><span><i class="diamond"></i>4 GW, Iberian-corrected</span></div>
+            <details class="data-table">
+              <summary>View as table</summary>
+              <div class="table-scroll"><table>
+                <thead><tr><th>Fleet</th><th>2023</th><th>2024</th><th>2025</th></tr></thead>
+                <tbody>
+                  <tr><td>1 GW</td><td>1.85 (1.27–4.31)</td><td>2.38 (1.10–6.41)</td><td>1.58 (0.86–3.92)</td></tr>
+                  <tr><td>2 GW</td><td>3.46 (2.36–7.17)</td><td>4.38 (2.04–10.81)</td><td>2.88 (1.58–6.49)</td></tr>
+                  <tr><td>4 GW</td><td>5.73 (3.92–10.38)</td><td>8.41 (4.13–18.16)</td><td>5.16 (2.86–10.80)</td></tr>
+                  <tr><td>4 GW, Iberian-corrected</td><td>7.13</td><td>11.18</td><td>6.62</td></tr>
+                </tbody>
+              </table></div>
+            </details>
+
+            <div class="case-row" style="margin-top:26px;grid-template-columns:1fr 1fr">
+              <div>
+                <div class="ex-head" style="margin-bottom:8px">
+                  <div class="ex-title" style="font-size:.92rem">What the rules change<small>Fleet's price effect in the windiest hours</small></div>
+                  <div class="seg" role="group" aria-label="Renewable supply">
+                    <button type="button" data-wind="existing" aria-pressed="true">Existing wind</button>
+                    <button type="button" data-wind="new" aria-pressed="false">New wind</button>
+                  </div>
+                </div>
+                <div class="chart" id="h2Wind" aria-hidden="true"></div>
+                <p class="source-note" id="h2WindNote">With existing wind, the whole fleet runs in windy, cheap hours and lifts the price there most: +8.0 €/MWh above 90% wind capacity factor.</p>
+              </div>
+              <div>
+                <span class="label" style="margin-top:6px">Who pays at 4 GW</span>
+                <div class="chart" id="h2Who" aria-hidden="true"></div>
+                <p class="source-note">Extra wholesale expenditure per year under a flat-load, full-exposure assumption. Within the Dutch zone this is a transfer to sellers, not a welfare loss.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="label">Key findings</span>
+            <div class="tiles">
+              <div class="tile"><span class="tile-value">+5.2–8.4<small>€/MWh</small></span><span class="tile-label">extra electricity cost for a 4 GW fleet (16–18% of Dutch demand), 9–15% above price-taking plans</span></div>
+              <div class="tile"><span class="tile-value">€0.13–0.22<small>/kg</small></span><span class="tile-label">by which price-taking business cases understate the break-even premium</span></div>
+              <div class="tile"><span class="tile-value">≈4×</span><span class="tile-label">other consumers' extra wholesale spend vs the fleet's own: €0.39–0.71 bn a year</span></div>
+              <div class="tile"><span class="tile-value">−57 to −84%</span><span class="tile-label">smaller effect when new renewable capacity is required; hourly matching changes it ≤ 5%</span></div>
+            </div>
+          </div>
+
+          <div>
+            <span class="label">Why it matters</span>
+            <ul class="implications">
+              <li><svg class="icon"><use href="#i-euro"/></svg><strong>Price support on realistic prices</strong>Subsidy and auction design should use electricity prices that include the planned fleet's own impact.</li>
+              <li><svg class="icon"><use href="#i-wind"/></svg><strong>Additionality does the work</strong>Requiring new renewables removes most of the effect; switching from monthly to hourly matching barely moves it.</li>
+              <li><svg class="icon"><use href="#i-people"/></svg><strong>Count the wider bill</strong>The price effect reaches every other consumer — a market-wide transfer worth planning for.</li>
+            </ul>
+          </div>
+
+          <div class="cite">
+            <p class="js-cite-text"><b>Cite:</b> Dev, A., Brent, A., &amp; Anderson, T. (2026). Self-cannibalisation of electrolyser fleets: Market feedback, support gaps and EU certification rules in the Dutch day-ahead market. <i>Manuscript under review.</i> Pre-registration: <a href="https://doi.org/10.17605/osf.io/96nxc" target="_blank" rel="noopener">doi.org/10.17605/osf.io/96nxc</a></p>
+            <div class="cite-actions"><button class="btn btn-line btn-sm" data-copy-bib="Self-cannibalisation of electrolyser fleets"><svg class="icon"><use href="#i-copy"/></svg> BibTeX</button></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- ─────────── MORE RESEARCH ─────────── -->
+    <div class="subhead-row reveal" id="more-research">
+      <div>
+        <p class="label">More research</p>
+        <h3 class="subhead">Published work at a glance</h3>
+      </div>
+      <a class="link-arrow" href="#publications">Full publication list <svg class="icon"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="more-grid">
+      <article class="paper-card reveal">
+        <div class="paper-top"><span class="paper-icon"><svg class="icon"><use href="#i-bike"/></svg></span><span class="paper-venue">Energy for Sustainable Development · 2026</span></div>
+        <h4>Modelling sustainable electric mobility transition in Nepal</h4>
+        <p class="authors"><b>Ashutosh Dev</b>, Alan C. Brent</p>
+        <ul class="paper-points">
+          <li>Quarterly system-dynamics model (2025–2050) coupling the vehicle market, seasonal grid adequacy and fiscal policy feedback.</li>
+          <li>Business as usual: four-wheelers electrify while mass-market two-wheelers stall; lost import revenue opens a fiscal gap that can approach <b>40%</b>.</li>
+          <li>An integrated pathway — targeted two-wheeler incentives, managed charging with battery-exchange centres, retired EV batteries as storage — sustains adoption and dry-season reliability.</li>
+        </ul>
+        <div class="paper-links"><a class="link-arrow" href="https://doi.org/10.1016/j.esd.2026.101983" target="_blank" rel="noopener">Read the paper <svg class="icon"><use href="#i-out"/></svg></a></div>
+      </article>
+      <article class="paper-card reveal d1">
+        <div class="paper-top"><span class="paper-icon"><svg class="icon"><use href="#i-battery"/></svg></span><span class="paper-venue">Journal of Energy Storage · 2026</span></div>
+        <h4>Energy storage potential of used electric-vehicle batteries for surplus hydro-energy in Nepal</h4>
+        <p class="authors">Gokarna Bahadur Thapa, <b>Ashutosh Dev</b>, Ramhari Poudyal</p>
+        <ul class="paper-points">
+          <li>Assesses how second-life EV batteries could store surplus hydropower in Nepal's hydro-dominated grid.</li>
+        </ul>
+        <div class="paper-links"><a class="link-arrow" href="https://doi.org/10.1016/j.est.2026.121308" target="_blank" rel="noopener">Read the paper <svg class="icon"><use href="#i-out"/></svg></a><a class="link-arrow" href="https://doi.org/10.2139/ssrn.5298486" target="_blank" rel="noopener">Open-access preprint <svg class="icon"><use href="#i-out"/></svg></a></div>
+      </article>
+      <article class="paper-card reveal d2">
+        <div class="paper-top"><span class="paper-icon"><svg class="icon"><use href="#i-pot"/></svg></span><span class="paper-venue">Heliyon · 2024 · Open access</span></div>
+        <h4>Aluminium as a solid thermal store for solar cooking</h4>
+        <p class="authors"><b>Ashutosh Dev</b>, Sunam Amatya, Yogesh Dumre, Malesh Shah, Bivek Baral</p>
+        <ul class="paper-points">
+          <li>An aluminium block stores solar heat for cooking after sunset — sized with OpenFOAM simulation and validated experimentally.</li>
+          <li>Reached <b>235 °C</b> in a 5.5-hour heating session and held up to <b>160 °C</b> after a water-boiling test.</li>
+          <li>Cooking tests with black lentils and chicken stew confirmed practical use.</li>
+        </ul>
+        <div class="paper-links"><a class="link-arrow" href="https://doi.org/10.1016/j.heliyon.2024.e39855" target="_blank" rel="noopener">Read the paper <svg class="icon"><use href="#i-out"/></svg></a></div>
+      </article>
+      <article class="paper-card reveal">
+        <div class="paper-top"><span class="paper-icon"><svg class="icon"><use href="#i-solar"/></svg></span><span class="paper-venue">American Journal of Modern Energy · 2023</span></div>
+        <h4>CFD modelling of a photovoltaic-thermal liquid collector</h4>
+        <p class="authors"><b>Ashutosh Dev</b>, Bikram Singh Bhattarai</p>
+        <ul class="paper-points">
+          <li>OpenFOAM (chtMultiRegionFoam) model of a PV-thermal collector, consistent with analytically calculated thermal efficiencies.</li>
+          <li>Electrical efficiency is higher at 700 than 1,000 W/m² thanks to cooler cells; both efficiencies rise with water flow rate.</li>
+        </ul>
+        <div class="paper-links"><a class="link-arrow" href="https://doi.org/10.11648/j.ajme.20230904.11" target="_blank" rel="noopener">Read the paper <svg class="icon"><use href="#i-out"/></svg></a></div>
+      </article>
+      <article class="paper-card reveal d1">
+        <div class="paper-top"><span class="paper-icon"><svg class="icon"><use href="#i-flame"/></svg></span><span class="paper-venue">Journal of Physics: Conference Series · 2023</span></div>
+        <h4>Can synthetic natural gas run in Nepal's LPG burners?</h4>
+        <p class="authors">Bishnu Pandey, R. Ghimire, N. Sapkota, <b>Ashutosh Dev</b></p>
+        <ul class="paper-points">
+          <li>CFD, Engineering Equation Solver and Cantera test whether carbon-neutral SNG can replace LPG in existing household burners.</li>
+          <li>Optimal nozzle of <b>1.15 mm</b> gives uniform, complete combustion at about <b>1,700 K</b> and 2.75 kPa inlet pressure.</li>
+          <li>Conversions need a 40–50% larger orifice than standard LPG nozzles.</li>
+        </ul>
+        <div class="paper-links"><a class="link-arrow" href="https://doi.org/10.1088/1742-6596/2629/1/012031" target="_blank" rel="noopener">Read the paper <svg class="icon"><use href="#i-out"/></svg></a></div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ 02 · CONSULTING ═══════════ -->
-<section id="consulting" class="band">
+<!-- ═══════════ 02 · PUBLICATIONS ═══════════ -->
+<section id="publications" class="section band-white" aria-labelledby="pubsTitle">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="section-no">02 — Practice</p>
-      <h2>Selected Consultation Work</h2>
-      <p class="section-sub">Reports, field assessments, and analytical projects. Slide through — each card links to the report or an interactive output.</p>
+      <div>
+        <p class="section-no">02 — Publications</p>
+        <h2 id="pubsTitle">Papers, <em>always up to date</em></h2>
+      </div>
+      <p class="section-sub">Generated every week from my ORCID record via OpenAlex and Crossref, then rendered by BibBase — newly published papers appear here on their own.</p>
     </div>
-    <div class="scroller-shell reveal">
-      <div class="scroller" id="consultingTrack" tabindex="0">
+
+    <div class="pubs-layout">
+      <aside class="pubs-aside reveal">
+        <div class="profile-links">
+          <a class="profile-link" href="https://scholar.google.com/citations?user=attWSMsAAAAJ" target="_blank" rel="noopener"><span>Google Scholar</span><svg class="icon"><use href="#i-cap"/></svg></a>
+          <a class="profile-link" href="https://orcid.org/0009-0002-7684-128X" target="_blank" rel="noopener"><span>ORCID</span><svg class="icon"><use href="#i-orcid"/></svg></a>
+          <a class="profile-link" href="publications.bib" download><span>Download BibTeX</span><svg class="icon"><use href="#i-download"/></svg></a>
+        </div>
+        <p class="sync-note">Source: ORCID 0009-0002-7684-128X<br>Last synced: <span id="pubSynced">—</span></p>
+      </aside>
+      <div class="reveal d1">
+        <div class="bibbase-panel" id="bibbasePanel" tabindex="0" aria-label="Publication list">
+          <p class="loading-note" id="bibbaseNote">Loading publication list…</p>
+          <script src="https://bibbase.org/show?bib=https%3A%2F%2Fraw.githubusercontent.com%2Fashutosh581%2Fashutoshdev.github.io%2Fmain%2Fpublications.bib&amp;jsonp=1"></script>
+          <noscript><p>See the <a href="publications.bib">BibTeX file</a> or <a href="https://scholar.google.com/citations?user=attWSMsAAAAJ">Google Scholar</a>.</p></noscript>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 03 · PRACTICE ═══════════ -->
+<section id="practice" class="section band-paper" aria-labelledby="practiceTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="section-no">03 — Practice</p>
+        <h2 id="practiceTitle">Consulting &amp; <em>applied work</em></h2>
+      </div>
+      <p class="section-sub">Reports, field assessments and analytical tools delivered for programmes on the ground. Slide through, or open a live project.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="scroller" id="consultingTrack" tabindex="0" aria-label="Consulting work">
         <p class="loading-note">Loading consulting work…</p>
       </div>
       <div class="scroller-nav">
-        <button class="scroll-btn" data-target="consultingTrack" data-dir="-1" aria-label="Previous">←</button>
-        <button class="scroll-btn" data-target="consultingTrack" data-dir="1" aria-label="Next">→</button>
+        <button class="scroll-btn" data-target="consultingTrack" data-dir="-1" aria-label="Previous"><svg class="icon"><use href="#i-arrow-l"/></svg></button>
+        <button class="scroll-btn" data-target="consultingTrack" data-dir="1" aria-label="Next"><svg class="icon"><use href="#i-arrow"/></svg></button>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- ═══════════ 03 · LIVE PROJECTS ═══════════ -->
-<section id="projects" class="band band-tint">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="section-no">03 — In Progress</p>
-      <h2>Live Projects</h2>
-      <p class="section-sub">Interactive tools and ongoing work you can explore right now — status updates as projects evolve.</p>
+    <div class="subhead-row reveal" id="projects">
+      <div><p class="label">Live projects</p><h3 class="subhead">Tools you can use right now</h3></div>
+      <p>Status updates as projects evolve.</p>
     </div>
     <div class="project-grid reveal" id="projectsGrid">
       <p class="loading-note">Loading projects…</p>
@@ -146,107 +817,120 @@
   </div>
 </section>
 
-<!-- ═══════════ 04 · OP-EDS & ARTICLES ═══════════ -->
-<section id="writing" class="band">
+<!-- ═══════════ 04 · WRITING ═══════════ -->
+<section id="writing" class="section band-white" aria-labelledby="writingTitle">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="section-no">04 — Commentary</p>
-      <h2>Selected Op-Eds &amp; Articles</h2>
-      <p class="section-sub">Published commentary and essays, filed under four topics. Each topic has its own archive page.</p>
+      <div>
+        <p class="section-no">04 — Writing</p>
+        <h2 id="writingTitle">Op-eds &amp; <em>commentary</em></h2>
+      </div>
+      <p class="section-sub">Published commentary on climate, energy and politics in Nepali and English press — each topic has its own archive.</p>
     </div>
 
-    <div class="filter-tabs reveal" id="topicTabs" aria-label="Filter articles by topic">
-      <button class="tab active" data-cat="all">All</button>
-      <button class="tab" data-cat="climate">Climate</button>
-      <button class="tab" data-cat="energy">Energy</button>
-      <button class="tab" data-cat="politics">Politics</button>
-      <button class="tab" data-cat="creative">Creative</button>
+    <div class="tabs reveal" id="topicTabs" role="group" aria-label="Filter by topic">
+      <button class="tab" data-cat="all" aria-pressed="true">All</button>
+      <button class="tab" data-cat="climate" aria-pressed="false"><span class="dot cat-climate"></span>Climate</button>
+      <button class="tab" data-cat="energy" aria-pressed="false"><span class="dot cat-energy"></span>Energy</button>
+      <button class="tab" data-cat="politics" aria-pressed="false"><span class="dot cat-politics"></span>Politics</button>
     </div>
-
     <div id="opedFeature" class="reveal"></div>
-
-    <div class="article-list reveal" id="articleList">
+    <div class="article-grid reveal" id="articleGrid">
       <p class="loading-note">Loading articles…</p>
     </div>
-
-    <div class="archive-links reveal">
-      <a href="writing/climate/">Climate archive →</a>
-      <a href="writing/energy/">Energy archive →</a>
-      <a href="writing/politics/">Politics archive →</a>
-      <a href="writing/creative/">Creative archive →</a>
+    <div class="archive-row reveal">
+      <a class="btn btn-line btn-sm" href="writing/climate/">Climate archive <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-line btn-sm" href="writing/energy/">Energy archive <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-line btn-sm" href="writing/politics/">Politics archive <svg class="icon"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-line btn-sm" href="writing/creative/">Creative archive <svg class="icon"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ 05 · SUBSTACK ═══════════ -->
-<section id="substack" class="band band-tint">
-  <div class="wrap">
+<section id="creative" class="section band-night creative-band" aria-labelledby="creativeTitle">
+  <div class="contours" aria-hidden="true" style="opacity:.45"></div>
+  <div class="wrap" style="position:relative">
     <div class="section-head reveal">
-      <p class="section-no">05 — Newsletter</p>
-      <h2>Latest from Substack</h2>
-      <p class="section-sub">
-        Pulled automatically from
-        <a href="https://ashutoshdev.substack.com" target="_blank" rel="noopener">ashutoshdev.substack.com</a> —
-        a daily GitHub Action refreshes the feed, nothing to maintain here.
-      </p>
+      <div>
+        <p class="section-no">05 — Creative writing</p>
+        <h2 id="creativeTitle">Essays, poems &amp; <em>notes</em></h2>
+      </div>
+      <p class="section-sub">Longer reflections and creative pieces, mostly on my Substack — refreshed automatically every day.</p>
     </div>
-
-    <div class="scroller-shell reveal">
-      <div class="scroller" id="substackTrack" tabindex="0">
+    <div class="reveal">
+      <div class="scroller" id="creativeTrack" tabindex="0" aria-label="Creative writing">
         <p class="loading-note">Loading posts…</p>
       </div>
       <div class="scroller-nav">
-        <button class="scroll-btn" data-target="substackTrack" data-dir="-1" aria-label="Previous">←</button>
-        <button class="scroll-btn" data-target="substackTrack" data-dir="1" aria-label="Next">→</button>
-        <a class="subscribe-link" href="https://ashutoshdev.substack.com/subscribe" target="_blank" rel="noopener">Subscribe ↗</a>
+        <button class="scroll-btn" data-target="creativeTrack" data-dir="-1" aria-label="Previous"><svg class="icon"><use href="#i-arrow-l"/></svg></button>
+        <button class="scroll-btn" data-target="creativeTrack" data-dir="1" aria-label="Next"><svg class="icon"><use href="#i-arrow"/></svg></button>
+        <a class="btn btn-amber btn-sm grow" href="https://ashutoshdev.substack.com/subscribe" target="_blank" rel="noopener"><svg class="icon"><use href="#i-substack"/></svg> Subscribe on Substack</a>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ═══════════ 06 · CONTACT ═══════════ -->
+<section id="contact" class="section band-night" aria-labelledby="contactTitle" style="border-top:1px solid rgba(255,255,255,.06)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="section-no">06 — Get in touch</p>
+        <h2 id="contactTitle">Let's work <em>together</em></h2>
+      </div>
+      <p class="section-sub">I welcome conversations about doctoral research, technical advisory and consulting for development institutions, and media or speaking requests.</p>
+    </div>
+    <div class="contact-rows reveal">
+      <a class="contact-row" href="mailto:ashutoshitis@protonmail.com?subject=Research%20collaboration"><svg class="icon"><use href="#i-cap"/></svg><div><strong>Doctoral research &amp; collaboration</strong><span>Supervisors, research groups and co-authors</span></div><svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+      <a class="contact-row" href="mailto:ashutoshitis@protonmail.com?subject=Consulting%20enquiry"><svg class="icon"><use href="#i-briefcase"/></svg><div><strong>Consulting &amp; technical advisory</strong><span>Energy access, carbon markets &amp; MRV, energy-system modelling</span></div><svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+      <a class="contact-row" href="mailto:ashutoshitis@protonmail.com?subject=Media%20or%20speaking%20request"><svg class="icon"><use href="#i-mic"/></svg><div><strong>Media, op-eds &amp; speaking</strong><span>Commentary on Nepal's energy and climate policy</span></div><svg class="icon arrow"><use href="#i-arrow"/></svg></a>
+      <a class="contact-row" href="assets/resume.pdf" target="_blank" rel="noopener"><svg class="icon"><use href="#i-doc"/></svg><div><strong>Download my CV</strong><span>Education, experience and full record</span></div><svg class="icon arrow"><use href="#i-download"/></svg></a>
+    </div>
+  </div>
+</section>
 </main>
 
 <!-- ═══════════ FOOTER ═══════════ -->
-<footer class="footer" id="contact">
+<footer class="footer">
   <div class="wrap footer-grid">
-    <div class="footer-about">
+    <div>
       <h3>Ashutosh Dev</h3>
-      <p>
-        Researcher, writer, and development practitioner working on energy,
-        climate, and development across South Asia and the Pacific.
-      </p>
-      <a class="footer-mail" href="mailto:ashutoshitis@protonmail.com">ashutoshitis@protonmail.com</a>
+      <p>Researcher and development practitioner in energy systems, climate policy and development — South Asia, Europe and the Pacific.</p>
+      <a class="footer-mail" href="mailto:ashutoshitis@protonmail.com"><svg class="icon"><use href="#i-mail"/></svg>ashutoshitis@protonmail.com</a>
     </div>
-    <div class="footer-col">
+    <div>
       <h4>Pages</h4>
       <ul>
+        <li><a href="#research">Research</a></li>
         <li><a href="#publications">Publications</a></li>
-        <li><a href="#consulting">Consulting Work</a></li>
-        <li><a href="#projects">Live Projects</a></li>
+        <li><a href="#practice">Consulting &amp; live projects</a></li>
         <li><a href="writing/climate/">Writing — Climate</a></li>
         <li><a href="writing/energy/">Writing — Energy</a></li>
         <li><a href="writing/politics/">Writing — Politics</a></li>
         <li><a href="writing/creative/">Writing — Creative</a></li>
       </ul>
     </div>
-    <div class="footer-col">
+    <div>
       <h4>Elsewhere</h4>
       <ul>
         <li><a href="https://scholar.google.com/citations?user=attWSMsAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a></li>
+        <li><a href="https://orcid.org/0009-0002-7684-128X" target="_blank" rel="noopener">ORCID ↗</a></li>
         <li><a href="https://www.linkedin.com/in/ashutosh-dev-136045193/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
         <li><a href="https://ashutoshdev.substack.com/" target="_blank" rel="noopener">Substack ↗</a></li>
-        <li><a href="assets/resume.pdf" target="_blank" rel="noopener">CV / Résumé ↧</a></li>
+        <li><a href="assets/resume.pdf" target="_blank" rel="noopener">CV ↧</a></li>
       </ul>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span id="year"></span> Ashutosh Dev</span>
+    <span>© <span id="year">2026</span> Ashutosh Dev</span>
     <span>ashutoshdev.com.np</span>
   </div>
 </footer>
 
-<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+<button class="to-top" id="toTop" aria-label="Back to top"><svg class="icon"><use href="#i-up"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
+<script src="research.js?v=5"></script>
 </body>
 </html>
