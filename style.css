@@ -416,7 +416,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
   /* keep the map legible on phones: fixed-width stage, pan sideways */
   .map-wrap { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
   .map-stage { width: 680px; }
-  .map-caption { position: sticky; left: 8px; bottom: auto; display: inline-block; margin: 6px 8px 8px; }
+  .map-caption { display: none; }
   .map-hint { display: block; font-size: .82rem; color: var(--faint); margin-top: 6px; }
 }
 .basin { cursor: pointer; }

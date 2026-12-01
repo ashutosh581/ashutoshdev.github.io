@@ -41,8 +41,8 @@
       const w = Math.max(280, container.clientWidth || 600);
       const old = container.querySelector("svg");
       const svg = el("svg", { viewBox: `0 0 ${w} ${height}`, width: w, height });
-      draw(svg, w, height, state, tipApi);
       if (old) old.replaceWith(svg); else container.insertBefore(svg, tip);
+      draw(svg, w, height, state, tipApi); // drawn while attached, so labels can be measured
     };
     if ("ResizeObserver" in window) {
       let lastW = 0;
@@ -386,7 +386,14 @@
         const cy = m.t + rh * (i + 0.5);
         el("rect", { x: x(d.lo), y: cy - 8, width: x(d.hi) - x(d.lo), height: 16, rx: 4, fill: d.c }, svg);
         const labelLeft = x(d.lo) > 150;
-        text(svg, labelLeft ? x(d.lo) - 8 : x(d.hi) + 8, cy + 4, `${d.l}: €${d.lo}–${d.hi}m`, { "text-anchor": labelLeft ? "end" : "start", fill: C.ink });
+        const lab = text(svg, labelLeft ? x(d.lo) - 8 : x(d.hi) + 8, cy + 4, `${d.l}: €${d.lo}–${d.hi}m`, { "text-anchor": labelLeft ? "end" : "start", fill: C.ink });
+        // narrow screens: if the label can't sit beside the bar, put it above, kept inside the plot
+        let len = 0; try { len = lab.getComputedTextLength(); } catch (e) { /* hidden */ }
+        const fits = labelLeft ? x(d.lo) - 8 - len >= m.l : x(d.hi) + 8 + len <= w - m.r;
+        if (len && !fits) {
+          lab.setAttribute("text-anchor", "start"); lab.setAttribute("y", cy - 13);
+          lab.setAttribute("x", Math.max(m.l, Math.min(x(d.lo), w - m.r - len)));
+        }
         const hit = el("rect", { x: m.l, y: cy - rh / 2, width: w - m.l - m.r, height: rh, class: "hit" }, svg);
         hit.addEventListener("pointerenter", () => tip.show(x((d.lo + d.hi) / 2), cy - 8, `€${d.lo}–${d.hi}m / yr`, d.l));
         hit.addEventListener("pointerleave", tip.hide);

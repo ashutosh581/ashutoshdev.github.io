@@ -7,8 +7,8 @@ live site updates within a couple of minutes.
 | What | Updates | Where |
 |---|---|---|
 | Publication list (BibBase) | **Automatic**, weekly | from your ORCID via OpenAlex + Crossref |
-| Case-study "Under review" → "Published" badges | **Automatic** | matched by title against the list above |
-| Substack / creative writing band | **Automatic**, daily | `ashutoshdev.substack.com` RSS |
+| Research-gallery "Under review" → "Published" badges | **Automatic** | matched by title against the list above |
+| Creative work band (Substack) | **Automatic**, daily | `ashutoshdev.substack.com` RSS |
 | Op-eds & articles | Manual | `data/articles.json` |
 | Consulting gallery | Manual | `data/consulting.json` |
 | Live projects | Manual | `data/projects.json` |
@@ -61,7 +61,7 @@ Edit **`data/articles.json`** and add an entry:
 
 - `category` is one of **`climate`**, **`energy`**, **`politics`**, **`creative`**.
   Climate/energy/politics appear under *Op-eds & commentary* with topic
-  filters; `creative` appears in the dark *Creative writing* band alongside
+  filters; `creative` appears in the *Creative work* band alongside
   your Substack posts. Every piece also appears on its archive page
   (`writing/climate/`, `writing/energy/`, …).
 - Upload the image to **`assets/`** (GitHub → `assets` → *Add file → Upload
@@ -86,7 +86,8 @@ Edit **`data/consulting.json`**:
 ```
 
 `link` can be a PDF in `assets/consulting/` (visitors download it), an
-external `https://…` URL, or `""` to show "Report available on request".
+external `https://…` URL, `""` to show "Report available on request", or
+`"#art-hkh"`-style anchors to open one of the research-gallery panels.
 
 ## 4. Add or update a live project
 
@@ -105,7 +106,7 @@ Edit **`data/projects.json`**:
 ```
 
 `status` is `live` (pulsing green), `ongoing` (amber "In progress") or
-`completed`.
+`completed`. A `link` such as `"#art-hkh"` opens that research panel full screen.
 
 ## 5. Photo and CV
 
@@ -113,10 +114,43 @@ Edit **`data/projects.json`**:
   photo works best in the arched frame).
 - CV: replace `assets/resume.pdf` (same file name).
 
-## 6. The interactive case studies
+## 6. The research gallery
 
-The three explorable studies (Himalaya energy access, geothermal ORC,
-electrolyser fleets) are hand-built in `index.html` and `research.js` from
-the papers' own tables. Their status badges, DOI buttons and citations update
-automatically on publication (section 1). To feature a new paper the same
-way, ask for a new panel to be built from the manuscript.
+The *Research* section is a gallery of eight cards — one per paper. Tapping a
+card opens that paper's interactive panel full screen; visitors move between
+panels with the arrows, the keyboard (← → Esc) or a swipe on phones. Each
+panel has its own link, e.g. `ashutoshdev.com.np/#art-hkh`, which you can
+paste into emails or applications.
+
+| Panel | Link |
+|---|---|
+| Energy access under climate shocks (HKH map) | `#art-hkh` |
+| Geothermal ORC under CO₂ disturbance | `#art-geo` |
+| Electrolyser fleets and power prices | `#art-h2` |
+| Nepal's e-mobility transition | `#art-mobility` |
+| Second-life EV batteries | `#art-batteries` |
+| Solar cooking with aluminium storage | `#art-solar` |
+| Photovoltaic-thermal collector | `#art-pvt` |
+| SNG in LPG burners | `#art-sng` |
+
+The panels are hand-built in `index.html` and `research.js` from the papers'
+own tables and abstracts; numbers are never invented, and illustrative
+animations are labelled as such. Status badges, DOI buttons and citations
+update automatically on publication (section 1). To feature a new paper the
+same way, ask for a new panel to be built from the manuscript.
+
+**The HKH map** (`assets/img/hkh-map.svg`) is generated from Natural Earth
+data by `scripts/build_hkh_map.mjs`. You only need to re-run it to change the
+map's extent or styling:
+
+```bash
+npm install d3-geo topojson-client world-atlas sane-topojson
+node scripts/build_hkh_map.mjs
+```
+
+## 7. Fonts and colours
+
+Text is set in **Palatino Linotype** (built into Windows, macOS and iOS).
+Devices without it get **Loggia**, a free look-alike with the same letter
+widths, served from `assets/fonts/` (SIL Open Font License). No text is
+italic. Colours are defined once at the top of `style.css` (`:root`).

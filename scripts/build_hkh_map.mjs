@@ -1,7 +1,12 @@
 import fs from 'fs';
 import { geoMercator, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
-const NM = process.env.NM, OUT = process.env.OUT;
+// Regenerates assets/img/hkh-map.svg from Natural Earth data.
+//   npm install d3-geo topojson-client world-atlas sane-topojson
+//   node scripts/build_hkh_map.mjs
+// NM = node_modules folder holding the data packages; OUT = output file.
+const NM = process.env.NM || 'node_modules';
+const OUT = process.env.OUT || 'assets/img/hkh-map.svg';
 const W = 960, H = 520;
 const bbox = { type: 'MultiPoint', coordinates: [[66.5, 21.5], [104, 21.5], [104, 38.5], [66.5, 38.5]] };
 const proj = geoMercator().fitExtent([[0, 0], [W, H]], bbox).clipExtent([[-2, -2], [W + 2, H + 2]]);
