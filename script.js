@@ -123,46 +123,91 @@
     });
   }
 
-  // ── Case-study tabs ───────────────────────────────────────────────────
-  function initCases() {
-    const wrap = $("#cases"), tabs = $$("#caseTabs .case-tab");
-    if (!wrap || !tabs.length) return;
-    wrap.classList.add("tabbed");
-    const select = (id, focus) => {
-      tabs.forEach((t) => {
-        const on = t.getAttribute("aria-controls") === id;
-        t.setAttribute("aria-selected", String(on));
-        t.tabIndex = on ? 0 : -1;
-        if (on && focus) t.focus();
-      });
-      $$(".case", wrap).forEach((c) => c.classList.toggle("active", c.id === id));
-      window.dispatchEvent(new CustomEvent("case:shown", { detail: id }));
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener("click", () => select(t.getAttribute("aria-controls")));
-      t.addEventListener("keydown", (e) => {
-        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-        if (!d) return;
-        e.preventDefault();
-        select(tabs[(i + d + tabs.length) % tabs.length].getAttribute("aria-controls"), true);
-      });
+  // ── Research gallery → full-screen viewer ─────────────────────────────
+  // Without JS every panel is listed inline; with JS the list becomes a
+  // full-screen viewer opened from the gallery cards (and deep links).
+  function initViewer() {
+    const viewer = $("#viewer");
+    if (!viewer) return;
+    const arts = $$(".artifact", viewer);
+    const title = $("#viewerTitle"), count = $("#viewerCount");
+    let idx = -1, lastFocus = null;
+
+    // Re-use each gallery thumbnail as the panel's header illustration.
+    $$("[data-illo]").forEach((slot) => {
+      const svg = $(`.art-card[data-open="${slot.dataset.illo}"] .art-thumb svg`);
+      if (svg) slot.appendChild(svg.cloneNode(true));
     });
-    const fromHash = () => {
-      const id = location.hash.slice(1);
-      if (id && document.getElementById(id)?.classList.contains("case")) {
-        select(id);
-        $("#caseTabs").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+
+    const isOpen = () => viewer.classList.contains("open");
+    const show = (i) => {
+      idx = (i + arts.length) % arts.length;
+      arts.forEach((a, j) => a.classList.toggle("active", j === idx));
+      title.textContent = arts[idx].dataset.title || "";
+      count.textContent = `${idx + 1} / ${arts.length}`;
+      if (!isOpen()) {
+        lastFocus = document.activeElement;
+        viewer.classList.add("open");
+        document.documentElement.classList.add("viewer-open");
       }
+      viewer.scrollTop = 0;
+      history.replaceState(null, "", "#" + arts[idx].id);
+      window.dispatchEvent(new CustomEvent("artifact:shown", { detail: arts[idx].id }));
+      $("#viewerClose").focus({ preventScroll: true });
     };
-    $$("[data-case-link]").forEach((a) => a.addEventListener("click", (e) => {
-      const id = a.dataset.caseLink;
-      if (!id) return;
+    const close = () => {
+      if (!isOpen()) return;
+      viewer.classList.remove("open");
+      document.documentElement.classList.remove("viewer-open");
+      history.replaceState(null, "", "#research");
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    };
+
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-open]");
+      if (!t) return;
+      const i = arts.findIndex((a) => a.id === t.dataset.open);
+      if (i < 0) return;
       e.preventDefault();
-      history.replaceState(null, "", "#" + id);
-      fromHash();
-    }));
+      show(i);
+    });
+    $("#viewerPrev").addEventListener("click", () => show(idx - 1));
+    $("#viewerNext").addEventListener("click", () => show(idx + 1));
+    $("#viewerClose").addEventListener("click", close);
+
+    const typing = (el) => el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName);
+    document.addEventListener("keydown", (e) => {
+      if (!isOpen()) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "ArrowRight" && !typing(e.target)) show(idx + 1);
+      else if (e.key === "ArrowLeft" && !typing(e.target)) show(idx - 1);
+      else if (e.key === "Tab") {
+        // keep keyboard focus inside the viewer while it is open
+        const f = $$('a[href], button, input, summary, [tabindex="0"]', viewer).filter((el) => el.offsetParent !== null);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
+        else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+
+    // Swipe between panels on touch screens (not while dragging a control).
+    let x0 = null, y0 = null;
+    viewer.addEventListener("touchstart", (e) => {
+      if (e.target.closest("input, .scroller, .chart, .map-wrap, .seg")) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    viewer.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 1.6) show(idx + (dx < 0 ? 1 : -1));
+      x0 = null;
+    }, { passive: true });
+
+    const fromHash = () => {
+      const i = arts.findIndex((a) => a.id === location.hash.slice(1));
+      if (i >= 0) show(i);
+    };
     window.addEventListener("hashchange", fromHash);
-    select(tabs[0].getAttribute("aria-controls"));
     fromHash();
   }
 
@@ -262,10 +307,11 @@
 
   function consultCard(c) {
     const link = c.link || "";
-    const href = link && !/^https?:/.test(link) ? asset(link) : link;
-    const isFile = link && !/^https?:/.test(link);
+    const inPage = link.startsWith("#");
+    const isFile = link && !inPage && !/^https?:/.test(link);
+    const href = isFile ? asset(link) : link;
     const tag = href ? "a" : "article";
-    const attrs = href ? ` href="${esc(safeUrl(href))}" ${isFile ? "download" : 'target="_blank" rel="noopener"'}` : "";
+    const attrs = href ? ` href="${esc(safeUrl(href))}" ${inPage ? `data-open="${esc(link.slice(1))}"` : isFile ? "download" : 'target="_blank" rel="noopener"'}` : "";
     return `<${tag} class="card"${attrs}>
       ${imgOrFallback(asset(c.image), c.title, "i-briefcase")}
       <div class="card-body">
@@ -273,7 +319,7 @@
         <h4 class="card-title">${esc(c.title)}</h4>
         ${c.description ? `<p class="card-desc">${esc(c.description)}</p>` : ""}
         ${(c.tags || []).length ? `<div class="card-tags">${c.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
-        <span class="card-foot${href ? "" : " muted"}">${href ? (isFile ? "Download report" : "View project") + ' <svg class="icon"><use href="#i-arrow"/></svg>' : "Report available on request"}</span>
+        <span class="card-foot${href ? "" : " muted"}">${href ? (isFile ? "Download report" : inPage ? "Open interactive" : "View project") + ' <svg class="icon"><use href="#i-arrow"/></svg>' : "Report available on request"}</span>
       </div></${tag}>`;
   }
 
@@ -294,12 +340,12 @@
       const items = await getJson("data/projects.json");
       g.innerHTML = items.map((p) => {
         const st = (p.status || "ongoing").toLowerCase();
-        const href = p.link ? (/^https?:/.test(p.link) ? p.link : ROOT + p.link) : "";
+        const href = p.link ? (/^(https?:|#)/.test(p.link) ? p.link : ROOT + p.link) : "";
         return `<article class="project"><div class="contours" aria-hidden="true"></div>
           <div class="project-top"><span class="badge badge-${esc(st)}">${esc(LABEL[st] || p.status)}</span>${p.updated ? `<span>Updated ${esc(fmtDate(p.updated))}</span>` : ""}</div>
           <h4>${esc(p.title)}</h4>${p.description ? `<p>${esc(p.description)}</p>` : ""}
           ${(p.tags || []).length ? `<div class="card-tags">${p.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
-          ${href ? `<a class="go" href="${esc(safeUrl(href))}" target="_blank" rel="noopener">${esc(p.linkLabel || "Open project")} <svg class="icon"><use href="#i-arrow"/></svg></a>` : ""}
+          ${href ? `<a class="go" href="${esc(safeUrl(href))}" ${p.link.startsWith("#") ? `data-open="${esc(p.link.slice(1))}"` : 'target="_blank" rel="noopener"'}>${esc(p.linkLabel || "Open project")} <svg class="icon"><use href="#i-arrow"/></svg></a>` : ""}
         </article>`;
       }).join("");
     } catch (_) { g.innerHTML = `<p class="loading-note">Add entries to <code>data/projects.json</code>.</p>`; }
@@ -311,7 +357,7 @@
     return `<a class="card" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">
       ${imgOrFallback(asset(a.image), a.title, cat === "creative" ? "i-pen" : "i-news")}
       <div class="card-body">
-        <div class="card-meta">${cat ? `<span class="cat-chip cat-${esc(cat)}">${esc(CATS[cat] || cat)}</span>` : ""}<span>${esc(a.outlet || "")}</span>${a.date ? `<span>${esc(fmtDate(a.date))}</span>` : ""}</div>
+        <div class="card-meta">${cat ? `<span class="cat-chip cat-${esc(cat)}">${esc(CATS[cat] || cat)}</span>` : ""}${a.outlet && !/substack/i.test(a.outlet) ? `<span>${esc(a.outlet)}</span>` : ""}${a.date ? `<span>${esc(fmtDate(a.date))}</span>` : ""}</div>
         <h4 class="card-title">${esc(a.title)}</h4>
         ${a.excerpt ? `<p class="card-desc clamp">${esc(a.excerpt)}</p>` : ""}
         <span class="card-foot">Read${a.language && a.language !== "English" ? ` (${esc(a.language)})` : ""} <svg class="icon"><use href="#i-out"/></svg></span>
@@ -348,10 +394,10 @@
     return `<a class="card" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">
       ${imgOrFallback(p.cover, p.title, "i-pen")}
       <div class="card-body">
-        <div class="card-meta"><span>Substack</span><span>${esc(fmtDate(p.date))}</span></div>
+        <div class="card-meta"><span>${esc(fmtDate(p.date))}</span></div>
         <h4 class="card-title">${esc(p.title)}</h4>
         ${p.subtitle ? `<p class="card-desc clamp">${esc(p.subtitle)}</p>` : ""}
-        <span class="card-foot">Read on Substack <svg class="icon"><use href="#i-out"/></svg></span>
+        <span class="card-foot">Read <svg class="icon"><use href="#i-out"/></svg></span>
       </div></a>`;
   }
 
@@ -389,7 +435,7 @@
       const seen = new Set(creative.map((a) => normTitle(a.title)));
       const cards = creative.map(articleCard).concat(posts.filter((p) => !seen.has(normTitle(p.title))).slice(0, 12).map(substackCard));
       track.innerHTML = cards.length ? cards.join("") :
-        `<a class="card" href="${SUBSTACK}" target="_blank" rel="noopener"><div class="card-body"><h4 class="card-title">Read on Substack →</h4></div></a>`;
+        `<a class="card" href="${SUBSTACK}" target="_blank" rel="noopener"><div class="card-body"><h4 class="card-title">Read my creative work →</h4></div></a>`;
     }
 
     // Topic archive pages
@@ -410,7 +456,7 @@
     initChrome();
     initReveal();
     initScrollers();
-    initCases();
+    initViewer();
     initBibCopy();
     initPublications();
     initConsulting();
