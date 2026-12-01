@@ -1,0 +1,45 @@
+name: Sync Publications
+
+# Weekly (Mondays 02:17 UTC) and on demand from the Actions tab.
+# Pulls works linked to the ORCID from OpenAlex + Crossref, merges
+# data/publications-manual.json, and commits publications.bib (rendered by
+# BibBase on the site) and data/publications.json when anything changed.
+on:
+  schedule:
+    - cron: '17 2 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data/publications-config.json'
+      - 'data/publications-manual.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publications-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build publications.bib from OpenAlex + Crossref
+        run: python scripts/update_publications.py
+
+      - name: Commit changes (if any)
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add publications.bib data/publications.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: sync publications from OpenAlex/Crossref"
+          git pull --rebase origin main
+          git push

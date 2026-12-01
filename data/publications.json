@@ -1,0 +1,179 @@
+{
+  "updated": "2026-12-01",
+  "orcid": "0009-0002-7684-128X",
+  "works": [
+    {
+      "key": "dev2026hkh",
+      "title": "Evaluating Energy Access as Adaptive Infrastructure: A Double Machine Learning Assessment of Energy Access, Climate Shocks, Household Welfare, and the Asymmetric Loss Pattern in the Hindu Kush Himalaya",
+      "authors": [
+        "Ashutosh Dev",
+        "Alan Brent",
+        "Timothy Anderson",
+        "Gokarna Bahadur Thapa"
+      ],
+      "year": 2026,
+      "date": "2026",
+      "venue": "",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "doi": "",
+      "type": "unpublished",
+      "status": "Under review",
+      "citations": 0,
+      "oa_url": "",
+      "links": {}
+    },
+    {
+      "key": "dev2026selfcannibalisation",
+      "title": "Self-cannibalisation of electrolyser fleets: market feedback, support gaps and EU certification rules in the Dutch day-ahead market",
+      "authors": [
+        "Ashutosh Dev",
+        "Alan Brent",
+        "Timothy Anderson"
+      ],
+      "year": 2026,
+      "date": "2026",
+      "venue": "Applied Energy",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "doi": "",
+      "type": "unpublished",
+      "status": "Under review",
+      "citations": 0,
+      "oa_url": "",
+      "links": {
+        "Preregistration": "https://doi.org/10.17605/osf.io/96nxc"
+      }
+    },
+    {
+      "key": "dev2026surrogate",
+      "title": "Surrogate-assisted optimisation of a dual-source geothermal organic rankine cycle under CO2/NCG variability: optimal split-ratio and setpoints",
+      "authors": [
+        "Ashutosh Dev",
+        "Anu Choudhary",
+        "John G. Burnell",
+        "Ramesh Kumar Rayudu"
+      ],
+      "year": 2026,
+      "date": "2026-07-15",
+      "venue": "Energy Conversion and Management",
+      "volume": "367",
+      "issue": "",
+      "pages": "121872",
+      "doi": "10.1016/j.enconman.2026.121872",
+      "type": "article",
+      "status": "Published",
+      "citations": 1,
+      "oa_url": "https://doi.org/10.1016/j.enconman.2026.121872",
+      "links": null
+    },
+    {
+      "key": "dev2026modelling",
+      "title": "Modelling sustainable electric mobility transition in Nepal: Grid seasonality, systemic constraints and endogenous policy feedback within a bifurcated transport fleet",
+      "authors": [
+        "Ashutosh Dev",
+        "Alan C. Brent"
+      ],
+      "year": 2026,
+      "date": "2026-03-25",
+      "venue": "Energy for Sustainable Development",
+      "volume": "93",
+      "issue": "",
+      "pages": "101983",
+      "doi": "10.1016/j.esd.2026.101983",
+      "type": "article",
+      "status": "Published",
+      "citations": 1,
+      "oa_url": "https://doi.org/10.1016/j.esd.2026.101983",
+      "links": null
+    },
+    {
+      "key": "thapa2026energy",
+      "title": "Energy storage potential of used electric vehicle batteries for supporting surplus hydro-energy in Nepal",
+      "authors": [
+        "Gokarna Bahadur Thapa",
+        "Ashutosh Dev",
+        "Ramhari Poudyal"
+      ],
+      "year": 2026,
+      "date": "2026-02-25",
+      "venue": "Journal of Energy Storage",
+      "volume": "154",
+      "issue": "",
+      "pages": "121308",
+      "doi": "10.1016/j.est.2026.121308",
+      "type": "article",
+      "status": "Published",
+      "citations": 1,
+      "oa_url": "https://doi.org/10.2139/ssrn.5298486",
+      "links": null
+    },
+    {
+      "key": "dev2024exploring",
+      "title": "Exploring aluminum as a solid thermal storage medium for solar cooking application: An experimental investigation coupled with numerical modeling using OpenFOAM",
+      "authors": [
+        "Ashutosh Dev",
+        "Sunam Amatya",
+        "Yogesh Dumre",
+        "Malesh Shah",
+        "Bivek Baral"
+      ],
+      "year": 2024,
+      "date": "2024-10-28",
+      "venue": "Heliyon",
+      "volume": "10",
+      "issue": "21",
+      "pages": "e39855",
+      "doi": "10.1016/j.heliyon.2024.e39855",
+      "type": "article",
+      "status": "Published",
+      "citations": 4,
+      "oa_url": "https://doi.org/10.1016/j.heliyon.2024.e39855",
+      "links": null
+    },
+    {
+      "key": "dev2023numerical",
+      "title": "Numerical Modelling and Analysis of Photovoltaic-Thermal Liquid Collector Using OpenFOAM",
+      "authors": [
+        "Ashutosh Dev",
+        "Bikram Singh Bhattarai"
+      ],
+      "year": 2023,
+      "date": "2023-12-28",
+      "venue": "American Journal of Modern Energy",
+      "volume": "9",
+      "issue": "4",
+      "pages": "77--83",
+      "doi": "10.11648/j.ajme.20230904.11",
+      "type": "article",
+      "status": "Published",
+      "citations": 0,
+      "oa_url": "https://article.sciencepg.com/pdf/10.11648.j.ajme.20230904.11",
+      "links": null
+    },
+    {
+      "key": "pandey2023numerical",
+      "title": "Numerical Investigation of Compatibility of Synthetic Natural Gas with Conventional Liquefied Petroleum Gas Burners",
+      "authors": [
+        "Bishnu Pandey",
+        "R Ghimire",
+        "N Sapkota",
+        "Ashutosh Dev"
+      ],
+      "year": 2023,
+      "date": "2023-11-01",
+      "venue": "Journal of Physics: Conference Series",
+      "volume": "2629",
+      "issue": "1",
+      "pages": "012031",
+      "doi": "10.1088/1742-6596/2629/1/012031",
+      "type": "conference-paper",
+      "status": "Published",
+      "citations": 1,
+      "oa_url": "https://doi.org/10.1088/1742-6596/2629/1/012031",
+      "links": null
+    }
+  ]
+}

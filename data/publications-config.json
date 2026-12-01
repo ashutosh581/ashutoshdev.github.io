@@ -1,0 +1,20 @@
+{
+  "orcid": "0009-0002-7684-128X",
+  "openalex_author_ids": ["A5111340533"],
+  "extra_dois": [
+    "10.1088/1742-6596/2629/1/012031"
+  ],
+  "exclude_dois": [],
+  "exclude_types": [
+    "study-registration",
+    "paratext",
+    "peer-review",
+    "erratum",
+    "retraction",
+    "dataset",
+    "supplementary-materials",
+    "other"
+  ],
+  "self_aliases": ["Ashutosh Dev", "A. Dev", "A Dev", "Dev, A.", "Dev A"],
+  "self_name": "Ashutosh Dev"
+}
