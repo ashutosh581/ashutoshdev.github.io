@@ -1,469 +1,466 @@
-/* Ashutosh Dev — site logic
-   Data sources (all auto-rendered, no HTML edits needed to add content):
-     BibBase (Zotero)     → publication list, embedded directly in index.html
-     data/consulting.json → consultation work gallery cards
-     data/projects.json   → live project status cards
-     data/articles.json   → op-eds & articles, tagged by category
-                            (climate / energy / politics / creative)
-     data/substack.json   → newsletter cards (refreshed daily by
-                            .github/workflows/substack-fetch.yml); falls back to
-                            fetching the Substack feed directly in the browser
-   Paths resolve against document.body.dataset.root so the same script works on
-   the homepage ("") and on writing/<topic>/ sub-pages ("../../"). */
+/* Ashutosh Dev — site behaviour and data loaders.
+   Everything below enhances content that is already readable without JS.
+   Data (edit these, never the HTML):
+     data/publications.json  ← weekly GitHub Action (ORCID → OpenAlex/Crossref)
+     publications.bib        ← same Action; rendered by BibBase
+     data/consulting.json    ← consulting gallery
+     data/projects.json      ← live projects
+     data/articles.json      ← op-eds & creative pieces (category: climate|energy|politics|creative)
+     data/substack.json      ← daily GitHub Action (Substack RSS)
+   Paths resolve against <body data-root> so topic pages ("../../") share this file. */
 
 (() => {
-  const SUBSTACK_BASE = "https://ashutoshdev.substack.com";
   const ROOT = document.body.dataset.root || "";
+  const REPO_RAW = "https://raw.githubusercontent.com/ashutosh581/ashutoshdev.github.io/main/";
+  const SUBSTACK = "https://ashutoshdev.substack.com";
+  const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const CATS = { climate: "Climate", energy: "Energy", politics: "Politics", creative: "Creative" };
 
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-  function escapeHtml(s) {
-    return String(s)
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;")
-      .replaceAll("'", "&#039;");
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
+
+  function fmtDate(d) {
+    if (!d) return "";
+    const t = new Date(d);
+    return Number.isNaN(t.getTime()) ? "" :
+      t.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
   }
 
-  function formatDate(dateLike) {
-    if (!dateLike) return "";
-    const d = new Date(dateLike);
-    if (Number.isNaN(d.getTime())) return "";
-    return d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "2-digit" });
+  function asset(p) {
+    if (!p) return "";
+    if (/^(https?:)?\/\//.test(p)) return p;
+    if (!p.includes("/")) p = "assets/" + p;
+    return ROOT + p;
   }
 
-  async function fetchJson(path) {
-    const res = await fetch(ROOT + path, { cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}: ${path}`);
-    return await res.json();
+  function safeUrl(u) {
+    const s = String(u || "").trim();
+    return /^(https?:|mailto:)/i.test(s) || /^[\w./#-]+$/.test(s) ? s : "#";
   }
 
-  const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // ── Chrome: year, nav, progress bar, back-to-top ──────────────────────────
-  function initYear() {
-    const el = document.getElementById("year");
-    if (el) el.textContent = new Date().getFullYear();
+  async function getJson(path) {
+    const res = await fetch(ROOT + path, { cache: "no-cache" });
+    if (!res.ok) throw new Error(`${res.status} ${path}`);
+    return res.json();
   }
 
-  function initNav() {
-    const nav = document.getElementById("siteNav");
-    const toggle = document.getElementById("navToggle");
-    const drawer = document.getElementById("navDrawer");
-    const progress = document.getElementById("scrollProgress");
-    const toTop = document.getElementById("toTop");
+  function normTitle(t) {
+    return String(t || "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+  }
 
+  // ── Toast ──────────────────────────────────────────────────────────────
+  let toastTimer;
+  function toast(msg) {
+    const el = $("#toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (_) {
+      const ta = Object.assign(document.createElement("textarea"), { value: text });
+      ta.style.cssText = "position:fixed;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy"); ta.remove(); return ok;
+    }
+  }
+
+  // ── Chrome: nav, active section, to-top, year ─────────────────────────
+  function initChrome() {
+    const y = $("#year"); if (y) y.textContent = new Date().getFullYear();
+
+    const toggle = $("#navToggle"), drawer = $("#navDrawer");
     if (toggle && drawer) {
-      const setOpen = (open) => {
-        drawer.classList.toggle("open", open);
-        toggle.setAttribute("aria-expanded", String(open));
-      };
-      toggle.addEventListener("click", () => setOpen(!drawer.classList.contains("open")));
-      $$("a", drawer).forEach((a) => a.addEventListener("click", () => setOpen(false)));
+      const set = (open) => { drawer.classList.toggle("open", open); toggle.setAttribute("aria-expanded", String(open)); };
+      toggle.addEventListener("click", () => set(!drawer.classList.contains("open")));
+      $$("a", drawer).forEach((a) => a.addEventListener("click", () => set(false)));
     }
 
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (nav) nav.classList.toggle("scrolled", y > 10);
-      if (toTop) toTop.classList.toggle("show", y > 700);
-      if (progress) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        progress.style.width = max > 0 ? `${(y / max) * 100}%` : "0";
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    const top = $("#toTop");
+    const onScroll = () => { if (top) top.classList.toggle("show", window.scrollY > 900); };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    if (top) top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }));
 
-    if (toTop) {
-      toTop.addEventListener("click", () =>
-        window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? "auto" : "smooth" }));
-    }
-
-    // Highlight the nav link of the section currently in view
-    const navLinks = $$("[data-nav]");
-    const sections = navLinks
-      .map((a) => document.getElementById(a.getAttribute("href").slice(1)))
-      .filter(Boolean);
-    if (navLinks.length && sections.length && "IntersectionObserver" in window) {
-      const spy = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          navLinks.forEach((a) =>
-            a.classList.toggle("active", a.getAttribute("href") === `#${entry.target.id}`));
-        });
-      }, { rootMargin: "-40% 0px -55% 0px" });
-      sections.forEach((s) => spy.observe(s));
+    const links = $$("[data-nav]");
+    const targets = links.map((a) => document.getElementById(a.getAttribute("href").slice(1))).filter(Boolean);
+    if (links.length && "IntersectionObserver" in window) {
+      const spy = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+      }), { rootMargin: "-45% 0px -50% 0px" });
+      targets.forEach((t) => spy.observe(t));
     }
   }
 
-  // ── Reveal-on-scroll ──────────────────────────────────────────────────────
-  // The opacity-0 start state only applies under html.js (set inline in
-  // <head>), so a broken script can't blank the page. As extra insurance,
-  // anything still hidden 2.5s after load is forced visible.
+  // ── Reveal on scroll (content is visible without JS; safety net too) ──
   function initReveal() {
     const els = $$(".reveal");
-    if (!els.length) return;
-    if (REDUCED_MOTION || !("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("in"));
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    els.forEach((el) => io.observe(el));
-    setTimeout(() => {
-      els.forEach((el) => {
-        if (!el.classList.contains("in") &&
-            el.getBoundingClientRect().top < window.innerHeight) {
-          el.classList.add("in");
-        }
-      });
-    }, 2500);
+    if (REDUCED || !("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: 0.06, rootMargin: "0px 0px -40px 0px" });
+    els.forEach((e) => io.observe(e));
+    setTimeout(() => els.forEach((e) => { if (e.getBoundingClientRect().top < innerHeight) e.classList.add("in"); }), 2500);
   }
+  window.__reveal = (root) => $$(".reveal", root).forEach((e) => e.classList.add("in"));
 
-  // ── Horizontal scroller buttons ───────────────────────────────────────────
+  // ── Horizontal scrollers ──────────────────────────────────────────────
   function initScrollers() {
-    $$(".scroll-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const track = document.getElementById(btn.dataset.target);
-        if (!track) return;
-        const card = track.querySelector("[data-slide]") || track.firstElementChild;
-        const amount = card ? card.getBoundingClientRect().width + 20 : 340;
-        track.scrollBy({
-          left: amount * Number(btn.dataset.dir || 1),
-          behavior: REDUCED_MOTION ? "auto" : "smooth",
-        });
-      });
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest(".scroll-btn");
+      if (!b) return;
+      const track = document.getElementById(b.dataset.target);
+      if (!track) return;
+      const card = track.querySelector(".card");
+      const step = card ? card.getBoundingClientRect().width + 20 : 340;
+      track.scrollBy({ left: step * Number(b.dataset.dir || 1), behavior: REDUCED ? "auto" : "smooth" });
     });
   }
 
-  // ── BibBase loading note ──────────────────────────────────────────────────
-  // BibBase injects its list next to its <script> tag. Remove the "loading"
-  // note once content shows up; offer a Scholar link if it never does.
-  function initBibbaseWatch() {
-    const note = document.getElementById("bibbaseNote");
-    const scroller = document.getElementById("bibbaseScroller");
-    if (!note || !scroller) return;
-    const started = Date.now();
-    const timer = setInterval(() => {
-      const loaded = scroller.querySelector('[class*="bibbase"]') ||
-        scroller.children.length > 3;
-      if (loaded) {
-        note.remove();
-        clearInterval(timer);
-      } else if (Date.now() - started > 10000) {
-        note.innerHTML = `Couldn't load the publication list — view it on
-          <a href="https://scholar.google.com/citations?user=attWSMsAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.`;
-        clearInterval(timer);
+  // ── Research gallery → full-screen viewer ─────────────────────────────
+  // Without JS every panel is listed inline; with JS the list becomes a
+  // full-screen viewer opened from the gallery cards (and deep links).
+  function initViewer() {
+    const viewer = $("#viewer");
+    if (!viewer) return;
+    const arts = $$(".artifact", viewer);
+    const title = $("#viewerTitle"), count = $("#viewerCount");
+    let idx = -1, lastFocus = null;
+
+    // Re-use each gallery thumbnail as the panel's header illustration.
+    $$("[data-illo]").forEach((slot) => {
+      const svg = $(`.art-card[data-open="${slot.dataset.illo}"] .art-thumb svg`);
+      if (svg) slot.appendChild(svg.cloneNode(true));
+    });
+
+    const isOpen = () => viewer.classList.contains("open");
+    const show = (i) => {
+      idx = (i + arts.length) % arts.length;
+      arts.forEach((a, j) => a.classList.toggle("active", j === idx));
+      title.textContent = arts[idx].dataset.title || "";
+      count.textContent = `${idx + 1} / ${arts.length}`;
+      if (!isOpen()) {
+        lastFocus = document.activeElement;
+        viewer.classList.add("open");
+        document.documentElement.classList.add("viewer-open");
       }
-    }, 500);
-  }
-
-  // ── Consulting work ───────────────────────────────────────────────────────
-  function renderConsultCard(item) {
-    const title = escapeHtml(item.title || "Untitled project");
-    const client = escapeHtml(item.client || "");
-    const date = formatDate(item.date);
-    const desc = escapeHtml(item.description || "");
-    const tags = Array.isArray(item.tags) ? item.tags : [];
-    const link = item.link || "";
-    const image = item.image ? ROOT + item.image : "";
-    const sample = item._sample ? `<span class="sample-badge">Sample — edit data/consulting.json</span>` : "";
-
-    const meta = [client, date].filter(Boolean).join(" · ");
-    const isPdf = link && !link.startsWith("http");
-
-    const imgHtml = image
-      ? `<img src="${escapeHtml(image)}" alt="${title}" class="consult-img" loading="lazy"
-             onerror="this.outerHTML='<div class=\\'consult-img-fallback\\'>Report</div>'">`
-      : `<div class="consult-img-fallback">Report</div>`;
-
-    const linkHtml = link
-      ? `<a class="consult-link" href="${escapeHtml(isPdf ? ROOT + link : link)}" ${isPdf ? "download" : 'target="_blank" rel="noopener"'}>
-           ${isPdf ? "Download report ↧" : "View project →"}
-         </a>`
-      : `<span class="consult-link pending">Material coming soon</span>`;
-
-    return `
-      <article class="consult-card" data-slide>
-        ${imgHtml}
-        <div class="consult-body">
-          ${meta ? `<p class="consult-meta">${meta}</p>` : ""}
-          <h3 class="consult-title">${title}${sample}</h3>
-          ${desc ? `<p class="consult-desc">${desc}</p>` : ""}
-          ${tags.length ? `<div class="consult-tags">${tags.map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
-          ${linkHtml}
-        </div>
-      </article>`;
-  }
-
-  async function loadConsulting() {
-    const track = document.getElementById("consultingTrack");
-    if (!track) return;
-    try {
-      const items = await fetchJson("data/consulting.json");
-      if (!Array.isArray(items) || !items.length) throw new Error("empty");
-      track.innerHTML = items.map(renderConsultCard).join("");
-    } catch (err) {
-      track.innerHTML = `<p class="loading-note">Add entries to <code>data/consulting.json</code> and they will appear here.</p>`;
-    }
-  }
-
-  // ── Live projects ─────────────────────────────────────────────────────────
-  const STATUS_LABELS = { live: "Live", ongoing: "In progress", completed: "Completed" };
-
-  function renderProjectCard(p) {
-    const title = escapeHtml(p.title || "Untitled project");
-    const desc = escapeHtml(p.description || "");
-    const status = (p.status || "ongoing").toLowerCase();
-    const label = STATUS_LABELS[status] || escapeHtml(p.status);
-    const updated = p.updated ? `Updated ${formatDate(p.updated)}` : "";
-    const link = p.link || "";
-    const href = link && !link.startsWith("http") ? ROOT + link : link;
-    const linkLabel = escapeHtml(p.linkLabel || "Open project →");
-
-    return `
-      <article class="project-card">
-        <div class="project-top">
-          <span class="status-badge status-${escapeHtml(status)}"><span class="dot"></span>${label}</span>
-          ${updated ? `<span class="project-updated">${escapeHtml(updated)}</span>` : ""}
-        </div>
-        <h3 class="project-title">${title}</h3>
-        ${desc ? `<p class="project-desc">${desc}</p>` : ""}
-        ${Array.isArray(p.tags) && p.tags.length ? `<div class="consult-tags">${p.tags.map((t) => `<span class="mini-tag">${escapeHtml(t)}</span>`).join("")}</div>` : ""}
-        ${href ? `<a class="project-link" href="${escapeHtml(href)}" target="_blank" rel="noopener">${linkLabel}</a>` : ""}
-      </article>`;
-  }
-
-  async function loadProjects() {
-    const grid = document.getElementById("projectsGrid");
-    if (!grid) return;
-    try {
-      const items = await fetchJson("data/projects.json");
-      if (!Array.isArray(items) || !items.length) throw new Error("empty");
-      grid.innerHTML = items.map(renderProjectCard).join("");
-    } catch (err) {
-      grid.innerHTML = `<p class="loading-note">Add entries to <code>data/projects.json</code> and they will appear here.</p>`;
-    }
-  }
-
-  // ── Op-Eds & Articles ─────────────────────────────────────────────────────
-  const CAT_LABELS = { climate: "Climate", energy: "Energy", politics: "Politics", creative: "Creative" };
-  let ALL_ARTICLES = [];
-
-  function renderArticleRow(a) {
-    const title = escapeHtml(a.title || "Untitled");
-    const outlet = escapeHtml([a.outlet, formatDate(a.date), a.language].filter(Boolean).join(" · "));
-    const cat = (a.category || "").toLowerCase();
-    const url = a.url || "#";
-    const image = a.image ? ROOT + a.image : "";
-    const sample = a._sample ? `<span class="sample-badge">Sample</span>` : "";
-
-    const thumbHtml = image
-      ? `<img src="${escapeHtml(image)}" alt="" class="article-thumb" loading="lazy"
-             onerror="this.outerHTML='<div class=\\'article-thumb-fallback\\'>${escapeHtml(CAT_LABELS[cat] || "Article")}</div>'">`
-      : `<div class="article-thumb-fallback">${escapeHtml(CAT_LABELS[cat] || "Article")}</div>`;
-
-    return `
-      <a class="article-row" href="${escapeHtml(url)}" target="_blank" rel="noopener" data-cat="${escapeHtml(cat)}">
-        ${thumbHtml}
-        <div class="article-info">
-          <h3>${title}${sample}</h3>
-          <p class="article-outlet">${outlet}</p>
-        </div>
-        ${cat ? `<span class="article-cat cat-${escapeHtml(cat)}">${escapeHtml(CAT_LABELS[cat] || cat)}</span>` : ""}
-      </a>`;
-  }
-
-  function renderFeature(a) {
-    if (!a) return "";
-    const image = a.image ? ROOT + a.image : "";
-    if (!image && !a.quote) return "";
-    return `
-      <div class="oped-feature">
-        ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(a.title || "")}" class="oped-feature-img"
-             onerror="this.style.display='none'">` : "<div></div>"}
-        <div>
-          ${a.quote ? `<p class="oped-quote">“${escapeHtml(a.quote)}”</p>` : `<p class="oped-quote">${escapeHtml(a.title || "")}</p>`}
-          <p class="oped-quote-src">${escapeHtml([a.outlet, formatDate(a.date)].filter(Boolean).join(" · "))}
-            ${a.url ? ` — <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener">read the piece</a>` : ""}
-          </p>
-        </div>
-      </div>`;
-  }
-
-  function applyArticleFilter(cat) {
-    const list = document.getElementById("articleList");
-    if (!list) return;
-    const items = cat === "all" ? ALL_ARTICLES : ALL_ARTICLES.filter((a) => (a.category || "").toLowerCase() === cat);
-    list.innerHTML = items.length
-      ? items.map(renderArticleRow).join("")
-      : `<p class="loading-note">No articles in this category yet.</p>`;
-  }
-
-  async function loadArticles() {
-    const list = document.getElementById("articleList");
-    const feature = document.getElementById("opedFeature");
-    const tabs = document.getElementById("topicTabs");
-
-    try {
-      const items = await fetchJson("data/articles.json");
-      if (!Array.isArray(items)) throw new Error("bad format");
-      ALL_ARTICLES = items.slice().sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
-
-      // Homepage: featured clipping + filterable list
-      if (feature) feature.innerHTML = renderFeature(ALL_ARTICLES.find((a) => a.featured));
-      if (list) applyArticleFilter("all");
-
-      if (tabs) {
-        tabs.addEventListener("click", (e) => {
-          const btn = e.target.closest(".tab[data-cat]");
-          if (!btn) return;
-          $$(".tab", tabs).forEach((t) => t.classList.remove("active"));
-          btn.classList.add("active");
-          applyArticleFilter(btn.dataset.cat);
-        });
-      }
-
-      // Topic sub-pages: element with data-topic-list="<cat>"
-      const topicList = document.querySelector("[data-topic-list]");
-      if (topicList) {
-        const cat = topicList.dataset.topicList;
-        const filtered = ALL_ARTICLES.filter((a) => (a.category || "").toLowerCase() === cat);
-        topicList.innerHTML = filtered.length
-          ? filtered.map(renderArticleRow).join("")
-          : `<p class="loading-note">No ${cat} pieces published yet — add them to <code>data/articles.json</code>.</p>`;
-      }
-
-    } catch (err) {
-      if (list) list.innerHTML = `<p class="loading-note">Add entries to <code>data/articles.json</code> and they will appear here.</p>`;
-    }
-  }
-
-  // ── Substack ──────────────────────────────────────────────────────────────
-  async function fetchText(url) {
-    const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) throw new Error(`Fetch failed ${res.status}`);
-    return await res.text();
-  }
-
-  function safeJsonParse(text) {
-    const idxObj = text.indexOf("{");
-    const idxArr = text.indexOf("[");
-    const start = (idxArr !== -1 && (idxArr < idxObj || idxObj === -1)) ? idxArr : idxObj;
-    if (start === -1) throw new Error("No JSON found");
-    return JSON.parse(text.slice(start));
-  }
-
-  function normalizePost(raw) {
-    return {
-      title: raw?.title || "Untitled",
-      url: raw?.canonical_url || raw?.url || raw?.link || (raw?.slug ? `${SUBSTACK_BASE}/p/${raw.slug}` : SUBSTACK_BASE),
-      cover: raw?.cover_image || raw?.cover_image_url || raw?.social_image || raw?.image || null,
-      date: raw?.post_date || raw?.published_at || raw?.pubDate || raw?.date || null,
-      subtitle: raw?.subtitle || raw?.description || "",
+      viewer.scrollTop = 0;
+      history.replaceState(null, "", "#" + arts[idx].id);
+      window.dispatchEvent(new CustomEvent("artifact:shown", { detail: arts[idx].id }));
+      $("#viewerClose").focus({ preventScroll: true });
     };
+    const close = () => {
+      if (!isOpen()) return;
+      viewer.classList.remove("open");
+      document.documentElement.classList.remove("viewer-open");
+      history.replaceState(null, "", "#research");
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    };
+
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-open]");
+      if (!t) return;
+      const i = arts.findIndex((a) => a.id === t.dataset.open);
+      if (i < 0) return;
+      e.preventDefault();
+      show(i);
+    });
+    $("#viewerPrev").addEventListener("click", () => show(idx - 1));
+    $("#viewerNext").addEventListener("click", () => show(idx + 1));
+    $("#viewerClose").addEventListener("click", close);
+
+    const typing = (el) => el && /^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName);
+    document.addEventListener("keydown", (e) => {
+      if (!isOpen()) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      else if (e.key === "ArrowRight" && !typing(e.target)) show(idx + 1);
+      else if (e.key === "ArrowLeft" && !typing(e.target)) show(idx - 1);
+      else if (e.key === "Tab") {
+        // keep keyboard focus inside the viewer while it is open
+        const f = $$('a[href], button, input, summary, [tabindex="0"]', viewer).filter((el) => el.offsetParent !== null);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
+        else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+
+    // Swipe between panels on touch screens (not while dragging a control).
+    let x0 = null, y0 = null;
+    viewer.addEventListener("touchstart", (e) => {
+      if (e.target.closest("input, .scroller, .chart, .map-wrap, .seg")) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    viewer.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 1.6) show(idx + (dx < 0 ? 1 : -1));
+      x0 = null;
+    }, { passive: true });
+
+    const fromHash = () => {
+      const i = arts.findIndex((a) => a.id === location.hash.slice(1));
+      if (i >= 0) show(i);
+    };
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
   }
 
-  function renderSubCard(post) {
-    const title = escapeHtml(post.title);
-    const img = post.cover
-      ? `<img src="${post.cover}" alt="${title}" class="sub-card-img" loading="lazy"
-             onerror="this.outerHTML='<div class=\\'sub-card-fallback\\'>Substack</div>'">`
-      : `<div class="sub-card-fallback">Substack</div>`;
-    return `
-      <a href="${post.url}" target="_blank" rel="noopener" class="sub-card" data-slide>
-        ${img}
-        <div class="sub-card-body">
-          <div class="sub-card-meta"><span>Substack</span><span>${escapeHtml(formatDate(post.date))}</span></div>
-          <h3 class="sub-card-title">${title}</h3>
-          ${post.subtitle ? `<p class="sub-card-sub">${escapeHtml(post.subtitle)}</p>` : ""}
-        </div>
-      </a>`;
+  // ── Publications: BibTeX copy, status upgrades, BibBase fallback ──────
+  let bibCache;
+  async function bibEntries() {
+    if (!bibCache) {
+      bibCache = fetch(ROOT + "publications.bib", { cache: "no-cache" })
+        .then((r) => (r.ok ? r.text() : ""))
+        .then((t) => t.split(/\n(?=@)/).filter((s) => s.startsWith("@")));
+    }
+    return bibCache;
   }
 
-  function parseRss(xmlText) {
-    const xml = new DOMParser().parseFromString(xmlText, "text/xml");
-    return Array.from(xml.querySelectorAll("item")).map((item) => {
-      const html = item.querySelector("content\\:encoded")?.textContent ||
-        item.querySelector("description")?.textContent || "";
-      const imgMatch = html.match(/<img[^>]+src="([^"]+)"/i);
-      return normalizePost({
-        title: item.querySelector("title")?.textContent?.trim(),
-        link: item.querySelector("link")?.textContent?.trim(),
-        pubDate: item.querySelector("pubDate")?.textContent?.trim(),
-        image: imgMatch ? imgMatch[1] : null,
-        description: (item.querySelector("description")?.textContent || "").trim(),
+  function initBibCopy() {
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-copy-bib]");
+      if (!b) return;
+      const want = normTitle(b.dataset.copyBib);
+      const entry = (await bibEntries()).find((s) => {
+        const m = s.match(/title\s*=\s*\{([^}]*)\}/i);
+        return m && normTitle(m[1]).includes(want);
       });
+      if (entry && (await copyText(entry.trim()))) toast("BibTeX copied to clipboard");
+      else toast("Couldn't copy — download publications.bib instead");
     });
   }
 
-  async function fetchSubstackPosts() {
-    // Primary source: data/substack.json, refreshed daily by the
-    // substack-fetch GitHub Action (no CORS issues, works everywhere).
+  function apa(w) {
+    const names = (w.authors || []).map((n) => {
+      const p = n.trim().split(/\s+/);
+      const last = p.pop();
+      return `${last}, ${p.map((x) => x[0] + ".").join(" ")}`.replace(/, $/, "");
+    });
+    const au = names.length > 1 ? names.slice(0, -1).join(", ") + ", & " + names.at(-1) : names[0] || "";
+    const vol = [w.volume && `<i>${esc(w.volume)}</i>`, w.pages && esc(w.pages.replace("--", "–"))].filter(Boolean).join(", ");
+    return `<b>Cite:</b> ${esc(au)} (${esc(w.year)}). ${esc(w.title)}. <i>${esc(w.venue)}</i>${vol ? ", " + vol : ""}.` +
+      (w.doi ? ` <a href="https://doi.org/${esc(w.doi)}" target="_blank" rel="noopener">doi.org/${esc(w.doi)}</a>` : "");
+  }
+
+  async function initPublications() {
+    let data;
+    try { data = await getJson("data/publications.json"); } catch (_) { return; }
+    const synced = $("#pubSynced");
+    if (synced && data.updated) synced.textContent = fmtDate(data.updated);
+
+    // Case studies upgrade themselves when their paper is published.
+    $$("[data-pub-match]").forEach((caseEl) => {
+      const want = normTitle(caseEl.dataset.pubMatch);
+      const w = (data.works || []).find((x) => normTitle(x.title).includes(want));
+      if (!w || w.status !== "Published") return;
+      const st = $(".js-status", caseEl);
+      if (st) { st.textContent = "Published"; st.className = "badge badge-published js-status"; }
+      const ven = $(".js-venue", caseEl);
+      if (ven && w.venue) ven.textContent = `${w.venue} · ${w.year}`;
+      $$(".js-doi", caseEl).forEach((a) => { if (w.doi) { a.href = "https://doi.org/" + w.doi; a.hidden = false; } });
+      const cite = $(".js-cite-text", caseEl);
+      if (cite && w.doi) cite.innerHTML = apa(w);
+    });
+
+    // If BibBase hasn't rendered after a while, show our own list instead.
+    const panel = $("#bibbasePanel");
+    if (!panel) return;
+    setTimeout(() => {
+      if ($("#bibbase", panel)?.querySelector(".bibbase_paper")) { $("#bibbaseNote")?.remove(); return; }
+      renderPubList(panel, data.works || []);
+    }, 9000);
+    const watch = setInterval(() => {
+      if ($("#bibbase", panel)?.querySelector(".bibbase_paper")) { $("#bibbaseNote")?.remove(); clearInterval(watch); }
+    }, 400);
+    setTimeout(() => clearInterval(watch), 9500);
+  }
+
+  function renderPubList(panel, works) {
+    const byYear = {};
+    works.forEach((w) => { const k = w.status === "Under review" ? "Under review" : String(w.year || "—"); (byYear[k] ||= []).push(w); });
+    const order = Object.keys(byYear).sort((a, b) => (a === "Under review" ? -1 : b === "Under review" ? 1 : b.localeCompare(a)));
+    panel.innerHTML = `<ul class="pub-list">` + order.map((yr) => `<li class="yr">${esc(yr)}</li>` + byYear[yr].map((w) => {
+      const au = (w.authors || []).map((a) => (a === "Ashutosh Dev" ? `<b>${esc(a)}</b>` : esc(a))).join(", ");
+      const links = [
+        w.doi && `<a href="https://doi.org/${esc(w.doi)}" target="_blank" rel="noopener">DOI</a>`,
+        w.oa_url && w.oa_url !== `https://doi.org/${w.doi}` && `<a href="${esc(safeUrl(w.oa_url))}" target="_blank" rel="noopener">Open access</a>`,
+        ...Object.entries(w.links || {}).map(([k, v]) => `<a href="${esc(safeUrl(v))}" target="_blank" rel="noopener">${esc(k)}</a>`),
+      ].filter(Boolean).join("");
+      const meta = [w.venue, w.volume && `vol. ${w.volume}`, w.pages && w.pages.replace("--", "–")].filter(Boolean).join(", ");
+      return `<li class="pub-item"><div class="t">${esc(w.title)}${w.status === "Under review" ? '<span class="badge badge-review">Under review</span>' : ""}</div>
+        <div class="a">${au}</div>${meta ? `<div class="v">${esc(meta)}</div>` : ""}${links ? `<div class="pub-links">${links}</div>` : ""}</li>`;
+    }).join("")).join("") + `</ul>`;
+  }
+
+  // ── Cards ─────────────────────────────────────────────────────────────
+  function imgOrFallback(src, alt, icon) {
+    const fb = `<div class="card-img-fallback"><svg class="icon"><use href="#${icon}"/></svg></div>`;
+    if (!src) return fb;
+    return `<img class="card-img" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.outerHTML=this.dataset.fb" data-fb='${fb.replace(/'/g, "&#39;")}'>`;
+  }
+
+  function consultCard(c) {
+    const link = c.link || "";
+    const inPage = link.startsWith("#");
+    const isFile = link && !inPage && !/^https?:/.test(link);
+    const href = isFile ? asset(link) : link;
+    const tag = href ? "a" : "article";
+    const attrs = href ? ` href="${esc(safeUrl(href))}" ${inPage ? `data-open="${esc(link.slice(1))}"` : isFile ? "download" : 'target="_blank" rel="noopener"'}` : "";
+    return `<${tag} class="card"${attrs}>
+      ${imgOrFallback(asset(c.image), c.title, "i-briefcase")}
+      <div class="card-body">
+        <div class="card-meta"><span>${esc(c.client || "")}</span>${c.date ? `<span>${esc(fmtDate(c.date))}</span>` : ""}</div>
+        <h4 class="card-title">${esc(c.title)}</h4>
+        ${c.description ? `<p class="card-desc">${esc(c.description)}</p>` : ""}
+        ${(c.tags || []).length ? `<div class="card-tags">${c.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
+        <span class="card-foot${href ? "" : " muted"}">${href ? (isFile ? "Download report" : inPage ? "Open interactive" : "View project") + ' <svg class="icon"><use href="#i-arrow"/></svg>' : "Report available on request"}</span>
+      </div></${tag}>`;
+  }
+
+  async function initConsulting() {
+    const t = $("#consultingTrack");
+    if (!t) return;
     try {
-      const cached = await fetchJson("data/substack.json");
-      const arr = Array.isArray(cached) ? cached : cached?.posts;
-      if (Array.isArray(arr) && arr.length) return arr.map(normalizePost);
-    } catch (_) {}
-    // Fallbacks: fetch the Substack API/feed directly from the browser.
-    const jsonUrls = [
-      `${SUBSTACK_BASE}/api/v1/archive`,
-      `https://r.jina.ai/${SUBSTACK_BASE}/api/v1/archive`,
-    ];
-    for (const url of jsonUrls) {
+      const items = await getJson("data/consulting.json");
+      t.innerHTML = items.map(consultCard).join("");
+    } catch (_) { t.innerHTML = `<p class="loading-note">Add entries to <code>data/consulting.json</code>.</p>`; }
+  }
+
+  async function initProjects() {
+    const g = $("#projectsGrid");
+    if (!g) return;
+    const LABEL = { live: "Live", ongoing: "In progress", completed: "Completed" };
+    try {
+      const items = await getJson("data/projects.json");
+      g.innerHTML = items.map((p) => {
+        const st = (p.status || "ongoing").toLowerCase();
+        const href = p.link ? (/^(https?:|#)/.test(p.link) ? p.link : ROOT + p.link) : "";
+        return `<article class="project"><div class="contours" aria-hidden="true"></div>
+          <div class="project-top"><span class="badge badge-${esc(st)}">${esc(LABEL[st] || p.status)}</span>${p.updated ? `<span>Updated ${esc(fmtDate(p.updated))}</span>` : ""}</div>
+          <h4>${esc(p.title)}</h4>${p.description ? `<p>${esc(p.description)}</p>` : ""}
+          ${(p.tags || []).length ? `<div class="card-tags">${p.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
+          ${href ? `<a class="go" href="${esc(safeUrl(href))}" ${p.link.startsWith("#") ? `data-open="${esc(p.link.slice(1))}"` : 'target="_blank" rel="noopener"'}>${esc(p.linkLabel || "Open project")} <svg class="icon"><use href="#i-arrow"/></svg></a>` : ""}
+        </article>`;
+      }).join("");
+    } catch (_) { g.innerHTML = `<p class="loading-note">Add entries to <code>data/projects.json</code>.</p>`; }
+  }
+
+  // ── Writing ───────────────────────────────────────────────────────────
+  function articleCard(a) {
+    const cat = (a.category || "").toLowerCase();
+    return `<a class="card" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">
+      ${imgOrFallback(asset(a.image), a.title, cat === "creative" ? "i-pen" : "i-news")}
+      <div class="card-body">
+        <div class="card-meta">${cat ? `<span class="cat-chip cat-${esc(cat)}">${esc(CATS[cat] || cat)}</span>` : ""}${a.outlet && !/substack/i.test(a.outlet) ? `<span>${esc(a.outlet)}</span>` : ""}${a.date ? `<span>${esc(fmtDate(a.date))}</span>` : ""}</div>
+        <h4 class="card-title">${esc(a.title)}</h4>
+        ${a.excerpt ? `<p class="card-desc clamp">${esc(a.excerpt)}</p>` : ""}
+        <span class="card-foot">Read${a.language && a.language !== "English" ? ` (${esc(a.language)})` : ""} <svg class="icon"><use href="#i-out"/></svg></span>
+      </div></a>`;
+  }
+
+  function featureCard(a) {
+    const img = asset(a.image);
+    return `<a class="feature" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">
+      ${img ? `<img class="feature-img" src="${esc(img)}" alt="${esc(a.title)}" loading="lazy" onerror="this.remove()">` : ""}
+      <div class="feature-body">
+        <span class="label">Featured · ${esc(a.outlet || "")}</span>
+        ${a.quote ? `<p class="feature-quote">“${esc(a.quote)}”</p>` : ""}
+        <p class="feature-title">${esc(a.title)}</p>
+        <span class="card-meta">${esc(fmtDate(a.date))}${a.language ? " · " + esc(a.language) : ""}</span>
+        <span class="card-foot">Read the piece <svg class="icon"><use href="#i-out"/></svg></span>
+      </div></a>`;
+  }
+
+  async function loadSubstack() {
+    const sources = ["data/substack.json", REPO_RAW + "data/substack.json"];
+    for (const src of sources) {
       try {
-        const data = safeJsonParse(await fetchText(url));
-        const arr = Array.isArray(data) ? data : data?.posts || data?.items;
-        if (Array.isArray(arr) && arr.length) return arr.map(normalizePost);
-      } catch (_) {}
-    }
-    const rssUrls = [`${SUBSTACK_BASE}/feed`, `https://r.jina.ai/${SUBSTACK_BASE}/feed`];
-    for (const url of rssUrls) {
-      try {
-        const posts = parseRss(await fetchText(url));
-        if (posts.length) return posts;
+        const res = await fetch(src.startsWith("http") ? src : ROOT + src, { cache: "no-cache" });
+        if (!res.ok) continue;
+        const posts = await res.json();
+        if (Array.isArray(posts) && posts.length) return posts;
       } catch (_) {}
     }
     return [];
   }
 
-  async function loadSubstack() {
-    const track = document.getElementById("substackTrack");
-    if (!track) return;
-    try {
-      const posts = await fetchSubstackPosts();
-      if (!posts.length) throw new Error("no posts");
-      track.innerHTML = posts.slice(0, 12).map(renderSubCard).join("");
-    } catch (err) {
-      track.innerHTML = `
-        <a href="${SUBSTACK_BASE}/archive" target="_blank" rel="noopener" class="sub-card" data-slide>
-          <div class="sub-card-fallback">Substack</div>
-          <div class="sub-card-body">
-            <h3 class="sub-card-title">Read on Substack →</h3>
-            <p class="sub-card-sub">Posts couldn't load inline (browser CORS limits) — open the archive directly.</p>
-          </div>
-        </a>`;
+  function substackCard(p) {
+    return `<a class="card" href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">
+      ${imgOrFallback(p.cover, p.title, "i-pen")}
+      <div class="card-body">
+        <div class="card-meta"><span>${esc(fmtDate(p.date))}</span></div>
+        <h4 class="card-title">${esc(p.title)}</h4>
+        ${p.subtitle ? `<p class="card-desc clamp">${esc(p.subtitle)}</p>` : ""}
+        <span class="card-foot">Read <svg class="icon"><use href="#i-out"/></svg></span>
+      </div></a>`;
+  }
+
+  async function initWriting() {
+    let articles = [];
+    try { articles = await getJson("data/articles.json"); } catch (_) {}
+    articles = articles.filter((a) => a && a.title).sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0));
+
+    // Op-eds on the homepage
+    const grid = $("#articleGrid"), feat = $("#opedFeature"), tabs = $("#topicTabs");
+    const opeds = articles.filter((a) => (a.category || "").toLowerCase() !== "creative");
+    const featured = opeds.find((a) => a.featured);
+    if (feat && featured) feat.innerHTML = featureCard(featured);
+    const show = (cat) => {
+      if (!grid) return;
+      const list = opeds.filter((a) => a !== featured || cat !== "all")
+        .filter((a) => cat === "all" || (a.category || "").toLowerCase() === cat);
+      grid.innerHTML = list.length ? list.map(articleCard).join("") :
+        `<p class="loading-note">Nothing here yet — add pieces to <code>data/articles.json</code>.</p>`;
+      if (feat) feat.hidden = cat !== "all";
+    };
+    show("all");
+    if (tabs) tabs.addEventListener("click", (e) => {
+      const b = e.target.closest(".tab");
+      if (!b) return;
+      $$(".tab", tabs).forEach((t) => t.setAttribute("aria-pressed", String(t === b)));
+      show(b.dataset.cat);
+    });
+
+    // Creative band: creative articles + Substack, de-duplicated by title
+    const track = $("#creativeTrack");
+    const posts = track || $("[data-topic-list='creative']") ? await loadSubstack() : [];
+    if (track) {
+      const creative = articles.filter((a) => (a.category || "").toLowerCase() === "creative");
+      const seen = new Set(creative.map((a) => normTitle(a.title)));
+      const cards = creative.map(articleCard).concat(posts.filter((p) => !seen.has(normTitle(p.title))).slice(0, 12).map(substackCard));
+      track.innerHTML = cards.length ? cards.join("") :
+        `<a class="card" href="${SUBSTACK}" target="_blank" rel="noopener"><div class="card-body"><h4 class="card-title">Read my creative work →</h4></div></a>`;
+    }
+
+    // Topic archive pages
+    const topic = $("[data-topic-list]");
+    if (topic) {
+      const cat = topic.dataset.topicList;
+      const list = articles.filter((a) => (a.category || "").toLowerCase() === cat);
+      let html = list.map(articleCard).join("");
+      if (cat === "creative") {
+        const seen = new Set(list.map((a) => normTitle(a.title)));
+        html += posts.filter((p) => !seen.has(normTitle(p.title))).map(substackCard).join("");
+      }
+      topic.innerHTML = html || `<p class="loading-note">No ${esc(cat)} pieces yet.</p>`;
     }
   }
 
-  // ── Boot ──────────────────────────────────────────────────────────────────
   document.addEventListener("DOMContentLoaded", () => {
-    initYear();
-    initNav();
+    initChrome();
     initReveal();
     initScrollers();
-    initBibbaseWatch();
-    loadConsulting();
-    loadProjects();
-    loadArticles();
-    loadSubstack();
+    initViewer();
+    initBibCopy();
+    initPublications();
+    initConsulting();
+    initProjects();
+    initWriting();
   });
 })();

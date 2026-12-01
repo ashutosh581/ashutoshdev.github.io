@@ -1,0 +1,24 @@
+[
+  {
+    "id": "dev2026hkh",
+    "title": "Evaluating Energy Access as Adaptive Infrastructure: A Double Machine Learning Assessment of Energy Access, Climate Shocks, Household Welfare, and the Asymmetric Loss Pattern in the Hindu Kush Himalaya",
+    "authors": ["Ashutosh Dev", "Alan Brent", "Timothy Anderson", "Gokarna Bahadur Thapa"],
+    "year": 2026,
+    "status": "Under review",
+    "venue": "",
+    "url": "",
+    "links": {}
+  },
+  {
+    "id": "dev2026selfcannibalisation",
+    "title": "Self-cannibalisation of electrolyser fleets: market feedback, support gaps and EU certification rules in the Dutch day-ahead market",
+    "authors": ["Ashutosh Dev", "Alan Brent", "Timothy Anderson"],
+    "year": 2026,
+    "status": "Under review",
+    "venue": "Applied Energy",
+    "url": "",
+    "links": {
+      "Preregistration": "https://doi.org/10.17605/osf.io/96nxc"
+    }
+  }
+]

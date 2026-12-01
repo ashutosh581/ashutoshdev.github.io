@@ -1,11 +1,16 @@
 [
   {
-    "title": "HKH Energy Vulnerability — Interactive Map",
+    "title": "Hindu Kush Himalaya study map",
     "status": "live",
-    "updated": "2025-06-01",
-    "description": "District-level interactive map of the Hindu Kush Himalaya combining an Energy Tier Index (ETI) and Climate Shock Index (CSI), built from the ICIMOD VACA survey. Explore energy vulnerability across the region directly in the browser.",
-    "link": "Figure12_Interactive_Map.html",
-    "linkLabel": "Open the live map →",
-    "tags": ["Geospatial", "Energy Access", "Climate Vulnerability", "ICIMOD VACA"]
+    "updated": "2026-12-01",
+    "description": "Interactive map of the four river basins in my energy-access and climate-shock study — 8,083 households across Nepal, India, Pakistan and China — with basin-level energy-tier, shock-index and cooking-deprivation indicators.",
+    "link": "#art-hkh",
+    "linkLabel": "Open the interactive map →",
+    "tags": [
+      "Geospatial",
+      "Energy Access",
+      "Climate Shocks",
+      "HKH"
+    ]
   }
 ]
