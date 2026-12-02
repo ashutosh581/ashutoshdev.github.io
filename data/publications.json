@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "orcid": "0009-0002-7684-128X",
   "works": [
     {
@@ -17,11 +17,11 @@
       "volume": "",
       "issue": "",
       "pages": "",
-      "doi": "",
+      "doi": "10.1016/j.enpol.2026.115753",
       "type": "unpublished",
       "status": "Accepted",
       "citations": 0,
-      "oa_url": "",
+      "oa_url": "https://doi.org/10.1016/j.enpol.2026.115753",
       "links": {}
     },
     {
