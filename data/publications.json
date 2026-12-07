@@ -1,29 +1,7 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-07",
   "orcid": "0009-0002-7684-128X",
   "works": [
-    {
-      "key": "dev2026hkh",
-      "title": "Evaluating Energy Access as Adaptive Infrastructure: A Double Machine Learning Assessment of Energy Access, Climate Shocks, Household Welfare, and the Asymmetric Loss Pattern in the Hindu Kush Himalaya",
-      "authors": [
-        "Ashutosh Dev",
-        "Alan Brent",
-        "Timothy Anderson",
-        "Gokarna Bahadur Thapa"
-      ],
-      "year": 2026,
-      "date": "2026",
-      "venue": "",
-      "volume": "",
-      "issue": "",
-      "pages": "",
-      "doi": "",
-      "type": "unpublished",
-      "status": "Under review",
-      "citations": 0,
-      "oa_url": "",
-      "links": {}
-    },
     {
       "key": "dev2026selfcannibalisation",
       "title": "Self-cannibalisation of electrolyser fleets: market feedback, support gaps and EU certification rules in the Dutch day-ahead market",
@@ -46,6 +24,28 @@
       "links": {
         "Preregistration": "https://doi.org/10.17605/osf.io/96nxc"
       }
+    },
+    {
+      "key": "dev2026evaluating",
+      "title": "Evaluating energy access as adaptive infrastructure: A double machine learning assessment of energy access, climate shocks, household welfare, and the asymmetric loss pattern in the Hindu Kush Himalaya",
+      "authors": [
+        "Ashutosh Dev",
+        "Alan C. Brent",
+        "Timothy N. Anderson",
+        "Gokarna Bahadur Thapa"
+      ],
+      "year": 2026,
+      "date": "2026-12-02",
+      "venue": "Energy Policy",
+      "volume": "222",
+      "issue": "",
+      "pages": "115753",
+      "doi": "10.1016/j.enpol.2026.115753",
+      "type": "article",
+      "status": "Published",
+      "citations": 0,
+      "oa_url": "https://doi.org/10.1016/j.enpol.2026.115753",
+      "links": null
     },
     {
       "key": "dev2026surrogate",
